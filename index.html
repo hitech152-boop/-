@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цех — Приход / Расход / Тех.Лист · by KarpyukDA</title>
+<style>
+:root{
+  --bg:#f3f5f9; --panel:#ffffff; --line:#e2e8f0; --text:#1e293b; --muted:#64748b;
+  --accent:#2563eb; --accent-2:#1d4ed8; --good:#16a34a; --warn:#d97706; --bad:#dc2626;
+  --r:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:14px;}
+h1,h2,h3{margin:0}
+main{max-width:1500px;margin:0 auto;padding:18px 20px 40px}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 22px;}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-weight:800;font-size:18px;}
+.brand h1{font-size:17px;line-height:1.2}
+.brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;
+  padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;transition:.15s;}
+.tabs button:hover{border-color:#c7d2fe;color:var(--accent)}
+.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab{display:none;animation:fade .2s ease}
+.tab.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;}
+.card h2{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1000px){.grid-2{grid-template-columns:1fr}}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-left:4px solid var(--accent);}
+.kpi .label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi .value{font-size:27px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi.bad{border-left-color:var(--bad)} .kpi.bad .value{color:var(--bad)}
+.kpi.good{border-left-color:var(--good)}
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+thead th{background:#f8fafc;font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--muted);font-weight:700;position:sticky;top:0;}
+tbody tr:hover{background:#f8fbff}
+tfoot td{background:#f8fafc;font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.neg{color:var(--bad);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:22px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px 14px;align-items:end;}
+.form-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.form-grid input,.form-grid select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:#fff;color:var(--text);width:100%;}
+.form-grid input:focus,.form-grid select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #2563eb1f}
+.form-grid .actions{display:flex;gap:8px;grid-column:span 2;flex-wrap:wrap}
+label.chk{flex-direction:row;align-items:center;gap:7px;font-size:12px}
+label.chk input{width:auto}
+.btn{padding:9px 16px;border-radius:9px;border:1px solid transparent;cursor:pointer;font-size:13px;font-weight:700;transition:.15s;font-family:inherit;}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-2)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:#94a3b8}
+.btn.danger{background:#fff;border-color:#fecaca;color:var(--bad)}
+.btn.danger:hover{background:#fef2f2}
+.btn.save{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
+.btn.save:hover{background:linear-gradient(135deg,#15803d,#166534)}
+.btn.gh{background:linear-gradient(135deg,#24292f,#0d1117);color:#fff}
+.btn.gh:hover{background:linear-gradient(135deg,#0d1117,#000)}
+.icon{border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;padding:3px 8px;font-size:13px;line-height:1.4;color:var(--muted);}
+.icon:hover{border-color:var(--accent);color:var(--accent)}
+.icon.danger:hover{border-color:var(--bad);color:var(--bad)}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.badge.work{background:#fef3c7;color:#92400e}
+.badge.ready{background:#dbeafe;color:#1e40af}
+.badge.done{background:#dcfce7;color:#166534}
+.hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:#fff;}
+.toolbar input[type=search]{min-width:220px}
+footer.site-footer{max-width:1500px;margin:24px auto 0;padding:14px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+footer.site-footer .author{font-style:italic}
+footer.site-footer .author b{color:var(--accent)}
+.mode-badge{font-size:11px;padding:2px 9px;border-radius:99px;background:#e2e8f0;color:#475569;
+  font-weight:600;vertical-align:middle;margin-left:8px;letter-spacing:.02em;}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">Ц</div>
+    <div>
+      <h1>Учёт цеха <span class="mode-badge" id="modeBadge">локально</span></h1>
+      <p>Приход · Расход · Тех.Лист · <span style="color:#2563eb;font-weight:600">by KarpyukDA</span></p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="dash" class="active">Сводная</button>
+    <button data-tab="prihod">Приход</button>
+    <button data-tab="rashod">Расход</button>
+    <button data-tab="tehlist">Тех.Лист</button>
+    <button data-tab="titles">Титулы</button>
+    <button data-tab="applicants">Заявители</button>
+    <button data-tab="settings">Настройки</button>
+  </nav>
+</header>
+
+<main>
+
+<section class="tab active" id="tab-dash">
+  <div class="kpi-row" id="kpiRow"></div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Сверка «Приход — Расход» по толщине</h2>
+      <div class="table-wrap"><table id="tblThickness"></table></div>
+    </div>
+    <div class="card">
+      <h2>Статусы заявок</h2>
+      <div class="table-wrap"><table id="tblStatus"></table></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Поставки → виды работ</h2>
+      <div class="table-wrap"><table id="tblSupply"></table></div>
+    </div>
+    <div class="card">
+      <h2>Виды работ</h2>
+      <div class="table-wrap"><table id="tblWorkTypes"></table></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>По изделиям: объём · время · выработка</h2>
+    <div class="table-wrap"><table id="tblIzdelie"></table></div>
+  </div>
+</section>
+
+<section class="tab" id="tab-prihod">
+  <div class="card">
+    <h2>Новое поступление</h2>
+    <form id="prihodForm" class="form-grid">
+      <label>Дата <input type="date" id="p_date"></label>
+      <label>Толщина, мм <select id="p_thickness"></select></label>
+      <label>Количество, м² <input type="number" step="0.01" min="0" id="p_qty" required></label>
+      <label>Вид работ <select id="p_workType"></select></label>
+      <label>Документ <input id="p_doc" placeholder="ТН-1024"></label>
+      <label>Примечание <input id="p_note"></label>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="p_submit">Добавить</button>
+        <button class="btn ghost" type="button" id="p_cancel" hidden>Отмена</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Журнал прихода</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Дата</th><th>Толщина</th><th class="num">Кол-во, м²</th>
+          <th>Вид работ</th><th>Документ</th><th>Примечание</th><th></th>
+        </tr></thead>
+        <tbody id="prihodBody"></tbody>
+        <tfoot id="prihodFoot"></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-rashod">
+  <div class="card">
+    <h2>Новая заявка / расход <span id="r_zayavkaLabel" style="text-transform:none;color:#1e40af;font-weight:700;margin-left:8px"></span></h2>
+    <form id="rashodForm" class="form-grid">
+      <label>Дата <input type="date" id="r_date"></label>
+      <label>Заявитель <select id="r_zayavitel"></select></label>
+      <label>Организация <input id="r_org"></label>
+      <label>Титул <select id="r_titul"></select></label>
+      <label>Объект <select id="r_obekt"></select></label>
+      <label>Вид работ <select id="r_workType"></select></label>
+      <label>Типовой элемент (код) <select id="r_code"></select></label>
+      <label>Наименование <input id="r_izdelie"></label>
+      <label>Длина <input id="r_length" placeholder="1000"></label>
+      <label>Высота <input id="r_height" placeholder="2000"></label>
+      <label>Ширина <input id="r_width" placeholder="500"></label>
+      <label>Толщина, мм <input id="r_thickness" type="number" step="0.1" min="0"></label>
+      <label>Поставка <select id="r_supply"></select></label>
+      <label>Площадь, м² <input type="number" step="0.01" min="0" id="r_area" required></label>
+      <label>Отходы, м² <input type="number" step="0.01" min="0" id="r_waste"></label>
+      <label>Время, ч.ч <input type="number" step="0.01" min="0" id="r_time"></label>
+      <label>Дата выполнения <input type="date" id="r_dateVyp"></label>
+      <label>Дата вывоза <input type="date" id="r_dateVyvoz"></label>
+      <label>Примечание <input id="r_note"></label>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="r_submit">Добавить</button>
+        <button class="btn ghost" type="button" id="r_cancel" hidden>Отмена</button>
+        <span class="hint" id="r_total" style="margin:0;align-self:center">Итого: 0 м²</span>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Журнал расхода</h2>
+    <div class="toolbar">
+      <input type="search" id="rashodSearch" placeholder="Поиск: № заявки, объект, изделие…">
+      <select id="rashodFilterT"></select>
+      <select id="rashodFilterI"></select>
+      <select id="rashodFilterW"></select>
+      <select id="rashodFilterS">
+        <option value="">Все статусы</option>
+        <option>В работе</option>
+        <option>Готово к выдаче</option>
+        <option>Выдано в работу</option>
+      </select>
+      <button class="btn ghost" type="button" id="rashodCsv">Экспорт CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Дата</th><th>№ заявки</th><th>Заявитель / орг.</th><th>Титул</th><th>Объект</th>
+          <th>Вид работ</th><th>Изделие</th><th>Размеры</th><th class="num">Толщ.</th>
+          <th class="num">Площадь</th><th class="num">Отходы</th><th class="num">Итого м²</th>
+          <th class="num">Время</th><th>Поставка</th><th>Статус</th><th></th>
+        </tr></thead>
+        <tbody id="rashodBody"></tbody>
+        <tfoot id="rashodFoot"></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-tehlist">
+  <div class="card">
+    <h2>Справочник «Тех.Лист» — типовые элементы</h2>
+    <p class="hint">Типовой элемент: код, наименование, длина, высота, ширина, толщина, вид работ и норма отходов (%). При выборе кода в заявке все поля подтягиваются автоматически.</p>
+    <form id="tehForm" class="form-grid">
+      <label>Код <input id="t_code" placeholder="РЕЗ-1.0"></label>
+      <label>Наименование (изделие) <input id="t_name" placeholder="Резервуар" required></label>
+      <label>Длина <input id="t_length" placeholder="1000"></label>
+      <label>Высота <input id="t_height" placeholder="2000"></label>
+      <label>Ширина <input id="t_width" placeholder="500"></label>
+      <label>Толщина, мм <input type="number" step="0.1" min="0" id="t_thickness"></label>
+      <label>Вид работ <select id="t_workType"></select></label>
+      <label>Норма отходов, % <input type="number" step="0.01" min="0" id="t_normWaste"></label>
+      <label>Примечание <input id="t_note"></label>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="t_submit">Добавить</button>
+        <button class="btn ghost" type="button" id="t_cancel" hidden>Отмена</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Справочник</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Код</th><th>Изделие</th>
+          <th class="num">Длина</th><th class="num">Высота</th><th class="num">Ширина</th>
+          <th class="num">Толщина, мм</th>
+          <th>Вид работ</th><th class="num">Норма отх., %</th><th>Примечание</th><th></th>
+        </tr></thead>
+        <tbody id="tehBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-titles">
+  <div class="card">
+    <h2>Справочник «Титул · Объект · Описание»</h2>
+    <p class="hint">В справочник добавляйте пары «титул — объект». У одного титула может быть несколько объектов.</p>
+    <form id="titleForm" class="form-grid">
+      <label>Титул <input id="ti_title" placeholder="P0-93-050" required></label>
+      <label>Объект <input id="ti_object" placeholder="P0-93-050"></label>
+      <label>Описание <input id="ti_desc" placeholder="Резервуар хранения воды"></label>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="ti_submit">Добавить</button>
+        <button class="btn ghost" type="button" id="ti_cancel" hidden>Отмена</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Справочник</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Титул</th><th>Объект</th><th>Описание</th><th></th></tr></thead>
+        <tbody id="titlesBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-applicants">
+  <div class="card">
+    <h2>Справочник «Заявители и виды работ»</h2>
+    <p class="hint">Каждая запись = (организация · ФИО заявителя · вид работ). У одного заявителя может быть несколько видов работ — добавьте их отдельными строками.</p>
+    <form id="appForm" class="form-grid">
+      <label>Организация <input id="ap_org" placeholder="ООО «ВелесстройМонтаж»"></label>
+      <label>Заявитель (ФИО) <input id="ap_name" placeholder="Сывороткин С.А." required></label>
+      <label>Вид работ <input id="ap_workType" placeholder="Теплоизоляция" required></label>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="ap_submit">Добавить</button>
+        <button class="btn ghost" type="button" id="ap_cancel" hidden>Отмена</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Справочник</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Организация</th><th>Заявитель</th><th>Вид работ</th><th></th></tr></thead>
+        <tbody id="applicantsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-settings">
+
+  <div class="card">
+    <h2>🌐 Сохранение в GitHub Pages</h2>
+    <p class="hint">
+      Обновляет файл <code>index.html</code> в репозитории через GitHub Contents API —
+      GitHub Pages затем автоматически пересоберёт сайт (~30–90 сек).<br>
+      <b>Нужен Personal Access Token</b> (fine-grained, только права
+      <code>Contents: Read and write</code> на репозиторий <code>hitech152-boop/cex</code>).
+      Токен хранится в <code>localStorage</code> этого браузера.<br>
+      <span style="color:#b91c1c">⚠ Токен виден в DevTools. Не используйте на чужом ПК
+      и не показывайте скриншоты настроек.</span>
+    </p>
+    <div class="form-grid">
+      <label>Owner <input id="ghOwner" placeholder="hitech152-boop"></label>
+      <label>Repo <input id="ghRepo" placeholder="cex"></label>
+      <label>Branch <input id="ghBranch" placeholder="main"></label>
+      <label>Path <input id="ghPath" placeholder="index.html"></label>
+      <label style="grid-column:span 2">GitHub Token <input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+      <div class="actions">
+        <button class="btn gh" type="button" id="btnSaveGitHub">🌐 Сохранить на GitHub Pages</button>
+        <button class="btn ghost" type="button" id="btnGhForget">Забыть токен</button>
+      </div>
+    </div>
+    <p class="hint" id="ghSaveStatus" style="margin-top:10px"></p>
+  </div>
+
+  <div class="card">
+    <h2>💾 Сохранение данных в локальный файл</h2>
+    <p class="hint">
+      Резервный вариант — встраивает данные прямо в выбранный/скачанный HTML-файл.
+      Работает без интернета и без токена.
+    </p>
+    <div class="toolbar">
+      <button class="btn ghost" type="button" id="btnSaveHtml">💾 Сохранить в локальный index.html</button>
+      <span class="hint" id="htmlSaveStatus" style="margin:0"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Резервная копия (JSON)</h2>
+    <p class="hint">Резервный формат — JSON. Полностью совместим с нативной (Python) версией Workshop1.py.</p>
+    <div class="toolbar">
+      <button class="btn primary" type="button" id="btnExport">Скачать JSON</button>
+      <label class="btn ghost" style="display:inline-flex;align-items:center;gap:8px">
+        Загрузить JSON<input type="file" id="importJson" accept=".json" hidden>
+      </label>
+      <button class="btn ghost" type="button" id="btnCsvP">Экспорт прихода CSV</button>
+      <button class="btn ghost" type="button" id="btnCsvR">Экспорт расхода CSV</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Отправка резервной копии на e-mail</h2>
+    <p class="hint">
+      Отправка идёт через <b>FormSubmit.co</b> — бесплатный сервис без регистрации и API-ключей.
+      При <b>первой</b> отправке на указанный адрес придёт письмо-подтверждение — перейдите
+      по ссылке, после чего последующие отправки будут доставляться сразу.
+      Данные идут через сторонний сервис — учитывайте это при работе с чувствительной информацией.
+    </p>
+    <form id="emailForm" class="form-grid" onsubmit="return false">
+      <label>E-mail получателя <input type="email" id="emailTo" placeholder="you@example.com"></label>
+      <label>Тема <input id="emailSubject" placeholder="Цех — резервная копия"></label>
+      <div class="actions">
+        <button class="btn primary" type="button" id="btnEmailJson">Отправить JSON на почту</button>
+        <button class="btn ghost" type="button" id="btnEmailDownloadFirst">Скачать JSON и приложить вручную</button>
+      </div>
+    </form>
+    <p class="hint" id="emailStatus" style="margin-top:10px"></p>
+  </div>
+
+  <div class="card">
+    <h2>Данные</h2>
+    <div class="toolbar">
+      <button class="btn ghost" type="button" id="btnSeed">Загрузить демо-данные</button>
+      <button class="btn danger" type="button" id="btnClear">Очистить всё</button>
+    </div>
+    <p class="hint" id="statLine"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <span>Учёт цеха · приход / расход / Тех.Лист / справочники</span>
+  <span class="author">by <b>KarpyukDA</b></span>
+</footer>
+
+<!-- ============================================================
+     ВСТРОЕННЫЕ ДАННЫЕ. Обновляется кнопкой
+     «🌐 Сохранить на GitHub Pages» или «💾 Сохранить в локальный index.html».
+     Значение null = данных нет (будут взяты из localStorage или демо).
+     ============================================================ -->
+<script type="application/json" id="ceh-data">null</script>
+
+<script>
+/* by KarpyukDA */
+const ORIGINAL_HTML = '<!doctype html>\n' + document.documentElement.outerHTML;
+const SERVER_MODE   = location.protocol === 'http:' || location.protocol === 'https:';
+
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+const fmt = n => (Math.round((Number(n)||0) * 100) / 100).toLocaleString('ru-RU', {maximumFractionDigits: 2});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function dimStr(r){
+  const parts = [r.length, r.height, r.width].map(v => (v==null||v==='') ? '' : String(v));
+  if(parts.every(p => p === '')){
+    return r.dimensions ? String(r.dimensions) : '—';
+  }
+  return parts.map(p => p || '—').join(' × ');
+}
+
+function fmtDate(s){
+  if(!s) return '—';
+  const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m) return `${m[3]}.${m[2]}.${m[1]}`;
+  const d = new Date(s);
+  return isNaN(d) ? String(s) : d.toLocaleDateString('ru-RU');
+}
+function toDate(s){
+  const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? new Date(+m[1], +m[2]-1, +m[3]) : null;
+}
+function todayISO(){
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+
+const LS_KEY = 'ceh_uchet_v1';
+const DEFAULT_THICKNESS = [0.5, 0.8, 1, 1.5, 2];
+const FALLBACK_TYPES = ['Резервуар','Цеппилин','Короб','Прямик','Фитинг'];
+
+let state = { seq: 1, prihod: [], rashod: [], tehlist: [], titles: [], applicants: [] };
+let editPrihodId = null, editRashodId = null, editTehId = null, editTitleId = null, editAppId = null;
+
+const uid = () => state.seq++;
+const rashodTotal = r => num(r.area) + num(r.waste);
+
+function statusOf(r){
+  const a = toDate(r.date), m = toDate(r.dateVyp), n = toDate(r.dateVyvoz);
+  if(!a) return '—';
+  if(n && (!m || n >= m)) return 'Выдано в работу';
+  if(m && m > a) return 'Готово к выдаче';
+  return 'В работе';
+}
+const badgeClass = s => s === 'В работе' ? 'work' : s === 'Готово к выдаче' ? 'ready' : 'done';
+
+const workTypes = () => [...new Set(state.applicants.map(a => a.workType).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+const applicantNames = () => [...new Set(state.applicants.map(a => a.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+const allTitles = () => [...new Set(state.titles.map(t => t.title).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+const objectsForTitle = (title) => state.titles.filter(t => t.title === title).map(t => t.object).filter(Boolean);
+const findTeh = (code) => state.tehlist.find(t => t.code === code);
+const findApplicant = (name) => state.applicants.find(a => a.name === name);
+const findPrihod = (id) => state.prihod.find(p => p.id === id);
+function nextZayavka(){
+  let mx = 0;
+  state.rashod.forEach(r => {
+    const m = String(r.zayavka||'').match(/(\d+)$/);
+    if(m){ const n = +m[1]; if(n > mx) mx = n; }
+  });
+  return 'З-' + String(mx + 1).padStart(4, '0');
+}
+
+function allThicknesses(){
+  const set = new Set(DEFAULT_THICKNESS);
+  state.prihod.forEach(p => set.add(num(p.thickness)));
+  state.rashod.forEach(r => set.add(num(r.thickness)));
+  state.tehlist.forEach(t => set.add(num(t.thickness)));
+  return [...set].filter(x => !isNaN(x)).sort((a,b) => a-b);
+}
+function allTypes(){
+  const set = new Set(state.tehlist.map(t => t.name).filter(Boolean));
+  if(!set.size) FALLBACK_TYPES.forEach(t => set.add(t));
+  state.rashod.forEach(r => { if(r.izdelie) set.add(r.izdelie); });
+  return [...set].sort((a,b) => a.localeCompare(b,'ru'));
+}
+
+function seedState(){
+  const s = { seq: 1, prihod: [], rashod: [], tehlist: [], titles: [], applicants: [] };
+  const A = (org, name, workType) => s.applicants.push({ id: s.seq++, org, name, workType });
+  A('ООО «ВелесстройМонтаж»', 'Сывороткин С.А.', 'Теплоизоляция');
+  A('ООО «СтройТех»',         'Петров П.П.',    'Отделочные работы');
+  A('ООО «МеталлСнаб»',       'Кузнецов А.М.',  'ВЗиС');
+  A('ООО «СтройКомплект»',    'Николаев И.В.',  'НВК');
+
+  const Tt = (title, object, description) => s.titles.push({ id: s.seq++, title, object, description });
+  Tt('P0-93-050', 'P0-93-050', 'Резервуар');
+  Tt('P0-93-030', 'P0-93-030', 'Резервуар');
+  Tt('P0-80-040', 'P0-80D01A', 'Ёмкость');
+  Tt('P0-84-010', 'P0-84-UHGAL-4234-B016B2G', 'Блок ёмкостей');
+  Tt('P0-84-010', 'P0-84-UHGAL-4238-B016B2G', 'Блок ёмкостей');
+
+  const TT = (code, name, length, height, width, thickness, workType, normWaste, note='') =>
+    s.tehlist.push({ id: s.seq++, code, name, length, height, width, thickness, workType, normWaste, note });
+  TT('РЕЗ-1.0', 'Резервуар', 1000, 2000, 500, 1.0, 'Теплоизоляция', 0,  'базовая норма');
+  TT('РЕЗ-0.8', 'Резервуар', 1000, 2000, 500, 0.8, 'Теплоизоляция', 0);
+  TT('ЦЕП-1.0', 'Цеппилин',  500,  1500, 300, 1.0, 'Теплоизоляция', 5);
+  TT('КОР-1.0', 'Короб',     400,  800,  300, 1.0, 'Теплоизоляция', 5);
+  TT('ПРЯ-0.5', 'Прямик',    300,  1000, 200, 0.5, 'Теплоизоляция', 10);
+  TT('ФИТ-0.5', 'Фитинг',    200,  200,  200, 0.5, 'Теплоизоляция', 15);
+
+  const P = (date, thickness, qty, workType, doc) =>
+    s.prihod.push({ id: s.seq++, date, thickness, qty, workType, doc, note: '' });
+  P('2024-09-20', 1.0, 3000, 'Теплоизоляция', 'ТН-1024');
+  P('2024-09-20', 0.8,  800, 'Теплоизоляция', 'ТН-1024');
+  P('2024-10-01', 1.0, 5000, 'Теплоизоляция', 'ТН-1103');
+
+  const R = (date, zayavka, org, zayavitel, titul, obekt, thickness, izdelie,
+             length, height, width, workType, supplyId, time, area, waste, dateVyp, dateVyvoz) =>
+    s.rashod.push({ id: s.seq++, date, zayavka, org, zayavitel, titul, obekt,
+                    thickness, izdelie, length, height, width, workType, supplyId,
+                    time, area, waste, dateVyp, dateVyvoz, note: '' });
+  const sup = s.prihod.map(p => p.id);
+  R('2024-09-27','З-0001','ООО «ВелесстройМонтаж»','Сывороткин С.А.','P0-93-050','P0-93-050',
+    1.0,'Резервуар',1000,2000,500,'Теплоизоляция',sup[0],10,14.5,0,'2024-09-27','2024-09-27');
+  R('2024-09-28','З-0002','ООО «ВелесстройМонтаж»','Сывороткин С.А.','P0-93-050','P0-93-050',
+    1.0,'Резервуар',1000,2000,500,'Теплоизоляция',sup[0],40,81,0,'2024-09-28','2024-09-28');
+  R('2024-10-02','З-0003','ООО «СтройТех»','Петров П.П.','P0-93-030','P0-93-030',
+    1.0,'Резервуар',1000,2000,500,'Отделочные работы',sup[2],145,34.03,0,'2024-10-02','2024-10-02');
+  return s;
+}
+
+/* --- Загрузка / сохранение --- */
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  if(SERVER_MODE && !/\.github\.io$/i.test(location.hostname)) pushToServer();
+}
+
+async function pushToServer(){
+  try {
+    await fetch('/api/state', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(state)
+    });
+  } catch(e) {}
+}
+
+async function loadFromServer(){
+  if(!SERVER_MODE) return null;
+  if(/\.github\.io$/i.test(location.hostname)) return null;
+  try {
+    const r = await fetch('/api/state');
+    if(!r.ok) return null;
+    const j = await r.json();
+    return (j && Array.isArray(j.prihod)) ? j : null;
+  } catch(e) { return null; }
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return null;
+    const obj = JSON.parse(raw);
+    if(!obj || !Array.isArray(obj.prihod)) return null;
+    obj.rashod = obj.rashod || [];
+    obj.tehlist = obj.tehlist || [];
+    obj.titles = obj.titles || [];
+    obj.applicants = obj.applicants || [];
+    obj.prihod.forEach(p => { p.workType = p.workType || ''; });
+    obj.rashod.forEach(r => {
+      r.workType = r.workType || '';
+      r.supplyId = r.supplyId != null ? r.supplyId : null;
+      if(r.length == null && r.height == null && r.width == null && r.dimensions){
+        r.length = r.dimensions; r.height = ''; r.width = '';
+      }
+    });
+    obj.tehlist.forEach(t => {
+      t.workType = t.workType || '';
+      if(t.length == null && t.height == null && t.width == null && t.dimensions){
+        t.length = t.dimensions; t.height = ''; t.width = '';
+      }
+    });
+    return obj;
+  }catch(e){ return null; }
+}
+
+function loadEmbedded(){
+  const tag = document.getElementById('ceh-data');
+  if(!tag) return null;
+  const t = (tag.textContent || '').trim();
+  if(!t || t === 'null') return null;
+  try {
+    const obj = JSON.parse(t);
+    if(!obj || !Array.isArray(obj.prihod)) return null;
+    obj.rashod    = obj.rashod    || [];
+    obj.tehlist   = obj.tehlist   || [];
+    obj.titles    = obj.titles    || [];
+    obj.applicants= obj.applicants|| [];
+    return obj;
+  } catch(e) { return null; }
+}
+
+function fixSeq(){
+  let mx = 0;
+  [...state.prihod, ...state.rashod, ...state.tehlist, ...state.titles, ...state.applicants]
+    .forEach(r => { if(num(r.id) > mx) mx = num(r.id); });
+  state.seq = Math.max(state.seq || 1, mx + 1);
+}
+
+/* --- Сводная --- */
+function renderDashboard(){
+  const thList = allThicknesses();
+  const pBy = {}, rBy = {};
+  state.prihod.forEach(p => { const t = num(p.thickness); pBy[t] = (pBy[t]||0) + num(p.qty); });
+  state.rashod.forEach(r => { const t = num(r.thickness); rBy[t] = (rBy[t]||0) + rashodTotal(r); });
+  const pTot = Object.values(pBy).reduce((a,b)=>a+b, 0);
+  const rTot = Object.values(rBy).reduce((a,b)=>a+b, 0);
+  const rest = pTot - rTot;
+
+  const st = {'В работе':{n:0,v:0},'Готово к выдаче':{n:0,v:0},'Выдано в работу':{n:0,v:0}};
+  state.rashod.forEach(r => { const k = statusOf(r); if(st[k]){ st[k].n++; st[k].v += rashodTotal(r); } });
+
+  $('#kpiRow').innerHTML = `
+    <div class="kpi"><div class="label">Приход, м²</div><div class="value">${fmt(pTot)}</div><div class="sub">${state.prihod.length} поступлений</div></div>
+    <div class="kpi"><div class="label">Расход, м²</div><div class="value">${fmt(rTot)}</div><div class="sub">${state.rashod.length} заявок</div></div>
+    <div class="kpi ${rest<0?'bad':'good'}"><div class="label">Остаток, м²</div><div class="value">${fmt(rest)}</div><div class="sub">${pTot?(rTot/pTot*100).toFixed(1):'0'}% израсходовано</div></div>
+    <div class="kpi"><div class="label">Заявок в работе</div><div class="value">${st['В работе'].n}</div><div class="sub">${fmt(st['В работе'].v)} м²</div></div>`;
+
+  $('#tblThickness').innerHTML = `
+    <thead><tr><th>Толщина</th><th class="num">Приход, м²</th><th class="num">Расход, м²</th><th class="num">Остаток, м²</th></tr></thead>
+    <tbody>
+      ${thList.map(t => {
+        const p = pBy[t]||0, r = rBy[t]||0, o = p - r;
+        return `<tr><td><b>${fmt(t)}</b> мм</td><td class="num">${fmt(p)}</td><td class="num">${fmt(r)}</td><td class="num ${o<0?'neg':''}">${fmt(o)}</td></tr>`;
+      }).join('') || `<tr><td colspan="4" class="empty">Нет данных</td></tr>`}
+    </tbody>
+    <tfoot><tr><td>Итого</td><td class="num">${fmt(pTot)}</td><td class="num">${fmt(rTot)}</td><td class="num ${rest<0?'neg':''}">${fmt(rest)}</td></tr></tfoot>`;
+
+  const stTotal = Object.values(st).reduce((a,b)=>({n:a.n+b.n, v:a.v+b.v}), {n:0,v:0});
+  $('#tblStatus').innerHTML = `
+    <thead><tr><th>Статус</th><th class="num">Заявок</th><th class="num">Объём, м²</th></tr></thead>
+    <tbody>${Object.entries(st).map(([k,v]) => `<tr><td><span class="badge ${badgeClass(k)}">${k}</span></td><td class="num">${v.n}</td><td class="num">${fmt(v.v)}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td>Всего</td><td class="num">${stTotal.n}</td><td class="num">${fmt(stTotal.v)}</td></tr></tfoot>`;
+
+  const bySupply = {};
+  state.rashod.forEach(r => {
+    if(r.supplyId == null) return;
+    const p = findPrihod(r.supplyId); if(!p) return;
+    if(!bySupply[p.id]) bySupply[p.id] = { p, used: 0, workTypes: {} };
+    const v = rashodTotal(r);
+    bySupply[p.id].used += v;
+    const wt = r.workType || '—';
+    bySupply[p.id].workTypes[wt] = (bySupply[p.id].workTypes[wt]||0) + v;
+  });
+  const supplyRows = Object.values(bySupply).sort((a,b) => String(b.p.date||'').localeCompare(String(a.p.date||'')));
+  $('#tblSupply').innerHTML = `
+    <thead><tr><th>Дата</th><th class="num">Толщ.</th><th class="num">Приход</th><th class="num">Расход</th><th class="num">Остаток</th><th>Виды работ</th></tr></thead>
+    <tbody>
+      ${supplyRows.map(x => {
+        const o = num(x.p.qty) - x.used;
+        const wtStr = Object.entries(x.workTypes).map(([w,v]) => `${esc(w)}: ${fmt(v)}`).join(' · ') || '—';
+        return `<tr><td>${fmtDate(x.p.date)}</td><td class="num">${fmt(x.p.thickness)}</td><td class="num">${fmt(x.p.qty)}</td><td class="num">${fmt(x.used)}</td><td class="num ${o<0?'neg':''}">${fmt(o)}</td><td>${wtStr}</td></tr>`;
+      }).join('') || `<tr><td colspan="6" class="empty">Нет связанных заявок</td></tr>`}
+    </tbody>`;
+
+  const byWt = {};
+  state.rashod.forEach(r => {
+    const k = r.workType || '—';
+    byWt[k] = byWt[k] || { v: 0, n: 0, t: 0 };
+    byWt[k].v += rashodTotal(r); byWt[k].t += num(r.time); byWt[k].n++;
+  });
+  const wtRows = Object.entries(byWt).sort((a,b) => b[1].v - a[1].v);
+  $('#tblWorkTypes').innerHTML = `
+    <thead><tr><th>Вид работ</th><th class="num">Заявок</th><th class="num">Объём, м²</th><th class="num">Время, ч.ч</th></tr></thead>
+    <tbody>${wtRows.map(([k,v]) => `<tr><td><b>${esc(k)}</b></td><td class="num">${v.n}</td><td class="num">${fmt(v.v)}</td><td class="num">${fmt(v.t)}</td></tr>`).join('') || `<tr><td colspan="4" class="empty">Нет данных</td></tr>`}</tbody>`;
+
+  const byI = {};
+  state.rashod.forEach(r => {
+    const k = r.izdelie || 'Не указано';
+    byI[k] = byI[k] || {v:0, t:0, n:0};
+    byI[k].v += rashodTotal(r); byI[k].t += num(r.time); byI[k].n++;
+  });
+  const rowsI = Object.entries(byI).sort((a,b) => b[1].v - a[1].v);
+  $('#tblIzdelie').innerHTML = `
+    <thead><tr><th>Изделие</th><th class="num">Заявок</th><th class="num">Объём, м²</th><th class="num">Время, ч.ч</th><th class="num">Выработка, м²/ч.ч</th></tr></thead>
+    <tbody>${rowsI.map(([k,v]) => `<tr><td><b>${esc(k)}</b></td><td class="num">${v.n}</td><td class="num">${fmt(v.v)}</td><td class="num">${fmt(v.t)}</td><td class="num">${v.t>0?fmt(v.v/v.t):'—'}</td></tr>`).join('') || `<tr><td colspan="5" class="empty">Нет данных</td></tr>`}</tbody>`;
+}
+
+/* --- Приход --- */
+function renderPrihod(){
+  const rows = [...state.prihod].sort((a,b) => String(b.date||'').localeCompare(String(a.date||'')));
+  $('#prihodBody').innerHTML = rows.map(p => `
+    <tr>
+      <td>${fmtDate(p.date)}</td><td>${fmt(p.thickness)} мм</td><td class="num">${fmt(p.qty)}</td>
+      <td>${esc(p.workType)}</td><td>${esc(p.doc)}</td><td>${esc(p.note)}</td>
+      <td>
+        <button class="icon" data-act="edit-prihod" data-id="${p.id}" title="Изменить">✎</button>
+        <button class="icon danger" data-act="del-prihod" data-id="${p.id}" title="Удалить">✕</button>
+      </td>
+    </tr>`).join('') || `<tr><td colspan="7" class="empty">Нет записей</td></tr>`;
+  const total = rows.reduce((s,p) => s + num(p.qty), 0);
+  $('#prihodFoot').innerHTML = `<tr><td colspan="2">Итого</td><td class="num">${fmt(total)}</td><td colspan="4"></td></tr>`;
+}
+
+/* --- Расход --- */
+function renderRashod(){
+  const q  = ($('#rashodSearch').value || '').toLowerCase().trim();
+  const fT = $('#rashodFilterT').value;
+  const fI = $('#rashodFilterI').value;
+  const fW = $('#rashodFilterW').value;
+  const fS = $('#rashodFilterS').value;
+
+  const rows = state.rashod.filter(r => {
+    if(fT && num(r.thickness) !== num(fT)) return false;
+    if(fI && r.izdelie !== fI) return false;
+    if(fW && (r.workType||'') !== fW) return false;
+    if(fS && statusOf(r) !== fS) return false;
+    if(q){
+      const hay = [r.zayavka, r.org, r.zayavitel, r.titul, r.obekt, r.izdelie, r.workType, r.note].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b) => String(b.date||'').localeCompare(String(a.date||'')));
+
+  $('#rashodBody').innerHTML = rows.map(r => {
+    const s = statusOf(r);
+    const sup = r.supplyId != null ? findPrihod(r.supplyId) : null;
+    const supLabel = sup ? `${fmtDate(sup.date)} · ${fmt(sup.thickness)} мм` : '—';
+    return `<tr>
+      <td>${fmtDate(r.date)}</td>
+      <td>${esc(r.zayavka)}</td>
+      <td>${esc(r.zayavitel)}${r.org?`<br><small style="color:#64748b">${esc(r.org)}</small>`:''}</td>
+      <td>${esc(r.titul)}</td>
+      <td>${esc(r.obekt)}</td>
+      <td>${esc(r.workType)}</td>
+      <td>${esc(r.izdelie)}</td>
+      <td>${dimStr(r)}</td>
+      <td class="num">${fmt(r.thickness)}</td>
+      <td class="num">${fmt(r.area)}</td>
+      <td class="num">${fmt(r.waste)}</td>
+      <td class="num"><b>${fmt(rashodTotal(r))}</b></td>
+      <td class="num">${fmt(r.time)}</td>
+      <td>${supLabel}</td>
+      <td><span class="badge ${badgeClass(s)}">${s}</span></td>
+      <td>
+        <button class="icon" data-act="edit-rashod" data-id="${r.id}" title="Изменить">✎</button>
+        <button class="icon danger" data-act="del-rashod" data-id="${r.id}" title="Удалить">✕</button>
+      </td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="16" class="empty">Нет записей</td></tr>`;
+
+  const tA = rows.reduce((s,r) => s + num(r.area), 0);
+  const tW = rows.reduce((s,r) => s + num(r.waste), 0);
+  const tT = rows.reduce((s,r) => s + num(r.time), 0);
+  $('#rashodFoot').innerHTML = `<tr><td colspan="9">Итого (${rows.length})</td><td class="num">${fmt(tA)}</td><td class="num">${fmt(tW)}</td><td class="num">${fmt(tA+tW)}</td><td class="num">${fmt(tT)}</td><td colspan="3"></td></tr>`;
+}
+
+/* --- Тех.Лист --- */
+function renderTehlist(){
+  const rows = [...state.tehlist].sort((a,b) => (a.name||'').localeCompare(b.name||'','ru') || num(a.thickness) - num(b.thickness));
+  $('#tehBody').innerHTML = rows.map(t => `
+    <tr>
+      <td>${esc(t.code)}</td>
+      <td><b>${esc(t.name)}</b></td>
+      <td class="num">${esc(t.length)}</td>
+      <td class="num">${esc(t.height)}</td>
+      <td class="num">${esc(t.width)}</td>
+      <td class="num">${fmt(t.thickness)}</td>
+      <td>${esc(t.workType)}</td>
+      <td class="num">${fmt(t.normWaste)}</td>
+      <td>${esc(t.note)}</td>
+      <td>
+        <button class="icon" data-act="edit-teh" data-id="${t.id}" title="Изменить">✎</button>
+        <button class="icon danger" data-act="del-teh" data-id="${t.id}" title="Удалить">✕</button>
+      </td>
+    </tr>`).join('') || `<tr><td colspan="10" class="empty">Справочник пуст</td></tr>`;
+}
+
+function renderTitles(){
+  const rows = [...state.titles].sort((a,b) => (a.title||'').localeCompare(b.title||'','ru') || (a.object||'').localeCompare(b.object||'','ru'));
+  $('#titlesBody').innerHTML = rows.map(t => `
+    <tr>
+      <td><b>${esc(t.title)}</b></td><td>${esc(t.object)}</td><td>${esc(t.description)}</td>
+      <td>
+        <button class="icon" data-act="edit-title" data-id="${t.id}" title="Изменить">✎</button>
+        <button class="icon danger" data-act="del-title" data-id="${t.id}" title="Удалить">✕</button>
+      </td>
+    </tr>`).join('') || `<tr><td colspan="4" class="empty">Справочник пуст</td></tr>`;
+}
+
+function renderApplicants(){
+  const rows = [...state.applicants].sort((a,b) => (a.org||'').localeCompare(b.org||'','ru') || (a.name||'').localeCompare(b.name||'','ru'));
+  $('#applicantsBody').innerHTML = rows.map(a => `
+    <tr>
+      <td>${esc(a.org)}</td><td><b>${esc(a.name)}</b></td><td>${esc(a.workType)}</td>
+      <td>
+        <button class="icon" data-act="edit-app" data-id="${a.id}" title="Изменить">✎</button>
+        <button class="icon danger" data-act="del-app" data-id="${a.id}" title="Удалить">✕</button>
+      </td>
+    </tr>`).join('') || `<tr><td colspan="4" class="empty">Справочник пуст</td></tr>`;
+}
+
+function refreshOptions(){
+  const thOpts = allThicknesses().map(v => `<option value="${v}">${fmt(v)} мм</option>`).join('');
+  const curPT = $('#p_thickness').value;
+  $('#p_thickness').innerHTML = thOpts;
+  if(curPT) $('#p_thickness').value = curPT;
+
+  const wtOpts = ['', ...workTypes()].map(v => `<option value="${esc(v)}">${v?esc(v):'—'}</option>`).join('');
+  ['#p_workType','#t_workType','#r_workType','#rashodFilterW'].forEach(sel => {
+    const cur = $(sel).value; $(sel).innerHTML = wtOpts; if(cur) $(sel).value = cur;
+  });
+
+  const apOpts = ['', ...applicantNames()].map(v => `<option value="${esc(v)}">${v?esc(v):'—'}</option>`).join('');
+  const curAp = $('#r_zayavitel').value;
+  $('#r_zayavitel').innerHTML = apOpts;
+  if(curAp) $('#r_zayavitel').value = curAp;
+
+  const tiOpts = ['', ...allTitles()].map(v => `<option value="${esc(v)}">${v?esc(v):'—'}</option>`).join('');
+  const curTi = $('#r_titul').value;
+  $('#r_titul').innerHTML = tiOpts;
+  if(curTi) $('#r_titul').value = curTi;
+  refreshObjects();
+
+  const codes = state.tehlist.map(t => t.code).filter(Boolean).sort();
+  const codeOpts = ['', ...codes].map(v => `<option value="${esc(v)}">${v?esc(v):'—'}</option>`).join('');
+  const curCode = $('#r_code').value;
+  $('#r_code').innerHTML = codeOpts;
+  if(curCode) $('#r_code').value = curCode;
+
+  const supOpts = ['<option value="">—</option>'].concat(
+    [...state.prihod].sort((a,b) => String(b.date||'').localeCompare(String(a.date||'')))
+      .map(p => `<option value="${p.id}">${fmtDate(p.date)} · ${fmt(p.thickness)} мм · ${fmt(p.qty)} м² · ${esc(p.doc||'')}</option>`)
+  ).join('');
+  const curSup = $('#r_supply').value;
+  $('#r_supply').innerHTML = supOpts;
+  if(curSup) $('#r_supply').value = curSup;
+
+  const curFI = $('#rashodFilterI').value;
+  $('#rashodFilterI').innerHTML = `<option value="">Все изделия</option>` + allTypes().map(v => `<option ${curFI===v?'selected':''}>${esc(v)}</option>`).join('');
+
+  const curFT = $('#rashodFilterT').value;
+  $('#rashodFilterT').innerHTML = `<option value="">Все толщины</option>` + allThicknesses().map(v => `<option value="${v}" ${String(curFT)===String(v)?'selected':''}>${fmt(v)} мм</option>`).join('');
+}
+
+function refreshObjects(){
+  const title = $('#r_titul').value;
+  const cur = $('#r_obekt').value;
+  const objs = title ? objectsForTitle(title) : [];
+  $('#r_obekt').innerHTML = ['<option value="">—</option>'].concat(objs.map(o => `<option value="${esc(o)}">${esc(o)}</option>`)).join('');
+  if(cur && objs.includes(cur)) $('#r_obekt').value = cur;
+}
+
+function renderAll(){
+  fixSeq(); refreshOptions();
+  renderDashboard(); renderPrihod(); renderRashod();
+  renderTehlist(); renderTitles(); renderApplicants();
+  $('#statLine').textContent = `Записей: приход — ${state.prihod.length}, расход — ${state.rashod.length}, Тех.Лист — ${state.tehlist.length}, титулы — ${state.titles.length}, заявители — ${state.applicants.length}. by KarpyukDA`;
+  save();
+}
+
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]');
+  if(!b) return;
+  $$('#tabs button').forEach(x => x.classList.toggle('active', x === b));
+  $$('.tab').forEach(s => s.classList.toggle('active', s.id === 'tab-' + b.dataset.tab));
+});
+
+/* --- Приход submit --- */
+$('#prihodForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const rec = {
+    date: $('#p_date').value, thickness: num($('#p_thickness').value),
+    qty: num($('#p_qty').value), workType: $('#p_workType').value,
+    doc: $('#p_doc').value.trim(), note: $('#p_note').value.trim()
+  };
+  if(!rec.date) return alert('Укажите дату');
+  if(!rec.qty)  return alert('Укажите количество, м²');
+  if(editPrihodId){
+    Object.assign(state.prihod.find(x => x.id === editPrihodId), rec);
+    editPrihodId = null; $('#p_submit').textContent = 'Добавить'; $('#p_cancel').hidden = true;
+  } else state.prihod.push({ id: uid(), ...rec });
+  e.target.reset(); $('#p_date').value = todayISO(); renderAll();
+});
+$('#p_cancel').addEventListener('click', () => {
+  editPrihodId = null; $('#prihodForm').reset(); $('#p_date').value = todayISO();
+  $('#p_submit').textContent = 'Добавить'; $('#p_cancel').hidden = true;
+});
+
+/* --- Расход: итог --- */
+function updateRashodTotal(){
+  const t = num($('#r_area').value) + num($('#r_waste').value);
+  $('#r_total').textContent = 'Итого: ' + fmt(t) + ' м²';
+}
+$('#r_area').addEventListener('input', updateRashodTotal);
+$('#r_waste').addEventListener('input', updateRashodTotal);
+
+function fillFromTeh(){
+  const code = $('#r_code').value;
+  if(!code) return;
+  const t = findTeh(code); if(!t) return;
+  if(!$('#r_izdelie').value) $('#r_izdelie').value = t.name || '';
+  if(!$('#r_length').value)  $('#r_length').value  = t.length != null ? t.length : '';
+  if(!$('#r_height').value)  $('#r_height').value  = t.height != null ? t.height : '';
+  if(!$('#r_width').value)   $('#r_width').value   = t.width  != null ? t.width  : '';
+  if(!$('#r_thickness').value) $('#r_thickness').value = t.thickness || '';
+  if(!$('#r_workType').value)  $('#r_workType').value  = t.workType || '';
+}
+$('#r_code').addEventListener('change', fillFromTeh);
+
+function fillOrgFromApplicant(){
+  const name = $('#r_zayavitel').value;
+  if(!name) return;
+  const a = findApplicant(name);
+  if(a && a.org && !$('#r_org').value) $('#r_org').value = a.org;
+}
+$('#r_zayavitel').addEventListener('change', fillOrgFromApplicant);
+$('#r_titul').addEventListener('change', refreshObjects);
+
+/* --- Расход submit --- */
+$('#rashodForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const rec = {
+    date: $('#r_date').value, org: $('#r_org').value.trim(),
+    zayavitel: $('#r_zayavitel').value, titul: $('#r_titul').value,
+    obekt: $('#r_obekt').value, workType: $('#r_workType').value,
+    izdelie: $('#r_izdelie').value.trim(),
+    length: $('#r_length').value.trim(),
+    height: $('#r_height').value.trim(),
+    width:  $('#r_width').value.trim(),
+    thickness: num($('#r_thickness').value),
+    supplyId: $('#r_supply').value ? num($('#r_supply').value) : null,
+    area: num($('#r_area').value), waste: num($('#r_waste').value),
+    time: num($('#r_time').value),
+    dateVyp: $('#r_dateVyp').value, dateVyvoz: $('#r_dateVyvoz').value,
+    note: $('#r_note').value.trim()
+  };
+  if(!rec.date) return alert('Укажите дату');
+  if(editRashodId){
+    Object.assign(state.rashod.find(x => x.id === editRashodId), rec);
+    editRashodId = null; $('#r_submit').textContent = 'Добавить'; $('#r_cancel').hidden = true;
+    $('#r_zayavkaLabel').textContent = '';
+  } else {
+    const zayavka = nextZayavka();
+    state.rashod.push({ id: uid(), zayavka, ...rec });
+  }
+  e.target.reset(); $('#r_date').value = todayISO(); updateRashodTotal(); renderAll();
+});
+$('#r_cancel').addEventListener('click', () => {
+  editRashodId = null; $('#rashodForm').reset(); $('#r_date').value = todayISO();
+  $('#r_submit').textContent = 'Добавить'; $('#r_cancel').hidden = true;
+  $('#r_zayavkaLabel').textContent = ''; updateRashodTotal();
+});
+
+/* --- Тех.Лист submit --- */
+$('#tehForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const rec = {
+    code: $('#t_code').value.trim(), name: $('#t_name').value.trim(),
+    length: $('#t_length').value.trim(),
+    height: $('#t_height').value.trim(),
+    width:  $('#t_width').value.trim(),
+    thickness: num($('#t_thickness').value),
+    workType: $('#t_workType').value,
+    normWaste: num($('#t_normWaste').value),
+    note: $('#t_note').value.trim()
+  };
+  if(!rec.name) return alert('Укажите наименование изделия');
+  if(editTehId){
+    Object.assign(state.tehlist.find(x => x.id === editTehId), rec);
+    editTehId = null; $('#t_submit').textContent = 'Добавить'; $('#t_cancel').hidden = true;
+  } else state.tehlist.push({ id: uid(), ...rec });
+  e.target.reset(); renderAll();
+});
+$('#t_cancel').addEventListener('click', () => {
+  editTehId = null; $('#tehForm').reset();
+  $('#t_submit').textContent = 'Добавить'; $('#t_cancel').hidden = true;
+});
+
+/* --- Титулы submit --- */
+$('#titleForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const rec = { title: $('#ti_title').value.trim(), object: $('#ti_object').value.trim(), description: $('#ti_desc').value.trim() };
+  if(!rec.title) return alert('Укажите титул');
+  if(editTitleId){
+    Object.assign(state.titles.find(x => x.id === editTitleId), rec);
+    editTitleId = null; $('#ti_submit').textContent = 'Добавить'; $('#ti_cancel').hidden = true;
+  } else state.titles.push({ id: uid(), ...rec });
+  e.target.reset(); renderAll();
+});
+$('#ti_cancel').addEventListener('click', () => {
+  editTitleId = null; $('#titleForm').reset();
+  $('#ti_submit').textContent = 'Добавить'; $('#ti_cancel').hidden = true;
+});
+
+/* --- Заявители submit --- */
+$('#appForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const rec = { org: $('#ap_org').value.trim(), name: $('#ap_name').value.trim(), workType: $('#ap_workType').value.trim() };
+  if(!rec.name) return alert('Укажите ФИО заявителя');
+  if(!rec.workType) return alert('Укажите вид работ');
+  if(editAppId){
+    Object.assign(state.applicants.find(x => x.id === editAppId), rec);
+    editAppId = null; $('#ap_submit').textContent = 'Добавить'; $('#ap_cancel').hidden = true;
+  } else state.applicants.push({ id: uid(), ...rec });
+  e.target.reset(); renderAll();
+});
+$('#ap_cancel').addEventListener('click', () => {
+  editAppId = null; $('#appForm').reset();
+  $('#ap_submit').textContent = 'Добавить'; $('#ap_cancel').hidden = true;
+});
+
+/* --- Делегирование кнопок --- */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if(!btn) return;
+  const id = num(btn.dataset.id), act = btn.dataset.act;
+
+  if(act === 'edit-prihod'){
+    const p = state.prihod.find(x => x.id === id); if(!p) return;
+    editPrihodId = id;
+    $('#p_date').value = p.date || ''; $('#p_thickness').value = String(num(p.thickness));
+    $('#p_qty').value = p.qty; $('#p_workType').value = p.workType || '';
+    $('#p_doc').value = p.doc || ''; $('#p_note').value = p.note || '';
+    $('#p_submit').textContent = 'Сохранить'; $('#p_cancel').hidden = false;
+    $('#prihodForm').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if(act === 'del-prihod'){
+    const p = state.prihod.find(x => x.id === id); if(!p) return;
+    if(confirm(`Удалить поступление от ${fmtDate(p.date)} на ${fmt(p.qty)} м²?`)){
+      state.prihod = state.prihod.filter(x => x.id !== id);
+      state.rashod.forEach(r => { if(r.supplyId === id) r.supplyId = null; });
+      renderAll();
+    }
+  }
+  if(act === 'edit-rashod'){
+    const r = state.rashod.find(x => x.id === id); if(!r) return;
+    editRashodId = id;
+    $('#r_date').value = r.date || '';
+    $('#r_zayavitel').value = r.zayavitel || '';
+    $('#r_org').value = r.org || '';
+    $('#r_titul').value = r.titul || '';
+    refreshObjects();
+    if(r.obekt) $('#r_obekt').value = r.obekt;
+    $('#r_workType').value = r.workType || '';
+    const tehMatch = state.tehlist.find(t => t.name === r.izdelie && num(t.thickness) === num(r.thickness));
+    $('#r_code').value = tehMatch ? tehMatch.code : '';
+    $('#r_izdelie').value = r.izdelie || '';
+    $('#r_length').value = r.length != null ? r.length : '';
+    $('#r_height').value = r.height != null ? r.height : '';
+    $('#r_width').value  = r.width  != null ? r.width  : '';
+    $('#r_thickness').value = r.thickness != null ? String(num(r.thickness)) : '';
+    $('#r_supply').value = r.supplyId != null ? String(r.supplyId) : '';
+    $('#r_area').value = r.area; $('#r_waste').value = r.waste; $('#r_time').value = r.time;
+    $('#r_dateVyp').value = r.dateVyp || ''; $('#r_dateVyvoz').value = r.dateVyvoz || '';
+    $('#r_note').value = r.note || '';
+    $('#r_submit').textContent = 'Сохранить'; $('#r_cancel').hidden = false;
+    $('#r_zayavkaLabel').textContent = `№ ${r.zayavka || '—'}`;
+    updateRashodTotal();
+    $('#rashodForm').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if(act === 'del-rashod'){
+    const r = state.rashod.find(x => x.id === id); if(!r) return;
+    if(confirm(`Удалить заявку № ${r.zayavka || '—'} от ${fmtDate(r.date)}?`)){
+      state.rashod = state.rashod.filter(x => x.id !== id); renderAll();
+    }
+  }
+  if(act === 'edit-teh'){
+    const t = state.tehlist.find(x => x.id === id); if(!t) return;
+    editTehId = id;
+    $('#t_code').value = t.code || ''; $('#t_name').value = t.name || '';
+    $('#t_length').value = t.length != null ? t.length : '';
+    $('#t_height').value = t.height != null ? t.height : '';
+    $('#t_width').value  = t.width  != null ? t.width  : '';
+    $('#t_thickness').value = t.thickness;
+    $('#t_workType').value = t.workType || '';
+    $('#t_normWaste').value = t.normWaste;
+    $('#t_note').value = t.note || '';
+    $('#t_submit').textContent = 'Сохранить'; $('#t_cancel').hidden = false;
+    $('#tehForm').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if(act === 'del-teh'){
+    const t = state.tehlist.find(x => x.id === id); if(!t) return;
+    if(confirm(`Удалить позицию «${t.name} ${fmt(t.thickness)} мм» из Тех.Листа?`)){
+      state.tehlist = state.tehlist.filter(x => x.id !== id); renderAll();
+    }
+  }
+  if(act === 'edit-title'){
+    const t = state.titles.find(x => x.id === id); if(!t) return;
+    editTitleId = id;
+    $('#ti_title').value = t.title || ''; $('#ti_object').value = t.object || ''; $('#ti_desc').value = t.description || '';
+    $('#ti_submit').textContent = 'Сохранить'; $('#ti_cancel').hidden = false;
+    $('#titleForm').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if(act === 'del-title'){
+    const t = state.titles.find(x => x.id === id); if(!t) return;
+    if(confirm(`Удалить запись «${t.title} / ${t.object}»?`)){
+      state.titles = state.titles.filter(x => x.id !== id); renderAll();
+    }
+  }
+  if(act === 'edit-app'){
+    const a = state.applicants.find(x => x.id === id); if(!a) return;
+    editAppId = id;
+    $('#ap_org').value = a.org || ''; $('#ap_name').value = a.name || ''; $('#ap_workType').value = a.workType || '';
+    $('#ap_submit').textContent = 'Сохранить'; $('#ap_cancel').hidden = false;
+    $('#appForm').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  if(act === 'del-app'){
+    const a = state.applicants.find(x => x.id === id); if(!a) return;
+    if(confirm(`Удалить запись «${a.name} — ${a.workType}»?`)){
+      state.applicants = state.applicants.filter(x => x.id !== id); renderAll();
+    }
+  }
+});
+
+['#rashodSearch','#rashodFilterT','#rashodFilterI','#rashodFilterW','#rashodFilterS'].forEach(sel => {
+  $(sel).addEventListener('input', renderRashod);
+  $(sel).addEventListener('change', renderRashod);
+});
+
+/* --- CSV --- */
+function downloadCSV(filename, rows){
+  const csv = rows.map(r => r.map(c => {
+    const s = String(c ?? '');
+    return /[";\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+  }).join(';')).join('\r\n');
+  const blob = new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportPrihodCSV(){
+  const rows = [['Дата','Толщина, мм','Количество, м²','Вид работ','Документ','Примечание']];
+  [...state.prihod].sort((a,b) => String(a.date).localeCompare(String(b.date)))
+    .forEach(p => rows.push([fmtDate(p.date), p.thickness, p.qty, p.workType, p.doc, p.note]));
+  rows.push([]); rows.push(['# Отчёт сформирован: by KarpyukDA']);
+  downloadCSV('Приход_by_KarpyukDA.csv', rows);
+}
+function exportRashodCSV(){
+  const rows = [['Дата','№ заявки','Организация','Заявитель','Титул','Объект',
+                 'Вид работ','Толщина, мм','Изделие','Длина','Высота','Ширина',
+                 'Время, ч.ч','Площадь, м²','Отходы, м²','Итого, м²',
+                 'Дата выполнения','Дата вывоза','Статус','Поставка']];
+  [...state.rashod].sort((a,b) => String(a.date).localeCompare(String(b.date)))
+    .forEach(r => {
+      const sup = r.supplyId != null ? findPrihod(r.supplyId) : null;
+      const supLabel = sup ? `${fmtDate(sup.date)} · ${fmt(sup.thickness)} мм · ${fmt(sup.qty)} м²` : '';
+      rows.push([fmtDate(r.date), r.zayavka, r.org, r.zayavitel, r.titul, r.obekt,
+                 r.workType, r.thickness, r.izdelie, r.length, r.height, r.width,
+                 r.time, r.area, r.waste, rashodTotal(r),
+                 fmtDate(r.dateVyp), fmtDate(r.dateVyvoz), statusOf(r), supLabel]);
+    });
+  rows.push([]); rows.push(['# Отчёт сформирован: by KarpyukDA']);
+  downloadCSV('Расход_by_KarpyukDA.csv', rows);
+}
+$('#rashodCsv').addEventListener('click', exportRashodCSV);
+$('#btnCsvP').addEventListener('click', exportPrihodCSV);
+$('#btnCsvR').addEventListener('click', exportRashodCSV);
+
+/* --- JSON --- */
+$('#btnExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ceh_backup_by_KarpyukDA_' + todayISO() + '.json';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('#importJson').addEventListener('change', e => {
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try{
+      const obj = JSON.parse(rd.result);
+      if(!obj || !Array.isArray(obj.prihod) || !Array.isArray(obj.rashod)) throw new Error('неверная структура файла');
+      obj.tehlist = obj.tehlist || []; obj.titles = obj.titles || []; obj.applicants = obj.applicants || [];
+      obj.rashod.forEach(r => { if(r.length==null && r.height==null && r.width==null && r.dimensions){ r.length = r.dimensions; r.height=''; r.width=''; } });
+      obj.tehlist.forEach(t => { if(t.length==null && t.height==null && t.width==null && t.dimensions){ t.length = t.dimensions; t.height=''; t.width=''; } });
+      state = obj; renderAll();
+      alert('Данные загружены (by KarpyukDA)');
+    }catch(err){ alert('Ошибка импорта: ' + err.message); }
+  };
+  rd.readAsText(f); e.target.value = '';
+});
+
+$('#btnSeed').addEventListener('click', () => {
+  if(!confirm('Заменить текущие данные демо-набором?')) return;
+  state = seedState(); renderAll();
+});
+$('#btnClear').addEventListener('click', () => {
+  if(!confirm('Удалить ВСЕ данные (приход, расход, справочники)?')) return;
+  state = { seq: 1, prihod: [], rashod: [], tehlist: [], titles: [], applicants: [] };
+  renderAll();
+});
+
+/* ============================================================
+   УТИЛИТЫ ДЛЯ ВСТРАИВАНИЯ ДАННЫХ В HTML
+   ============================================================ */
+function safeJsonForScript(obj){
+  return JSON.stringify(obj)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+}
+
+/* Возвращает HTML с встроенным JSON (на базе ORIGINAL_HTML) */
+function buildHtmlWithState(){
+  const json  = safeJsonForScript(state);
+  const newTag = '<script type="application/json" id="ceh-data">' + json + '<\/script>';
+  let html = ORIGINAL_HTML;
+  if(/<script type="application\/json" id="ceh-data">[\s\S]*?<\/script>/.test(html)){
+    html = html.replace(
+      /<script type="application\/json" id="ceh-data">[\s\S]*?<\/script>/,
+      () => newTag
+    );
+  } else {
+    html = html.replace(
+      /<script>\s*\/\* by KarpyukDA \*\//,
+      () => newTag + '\n<script>\n/* by KarpyukDA */'
+    );
+  }
+  return html;
+}
+
+/* ============================================================
+   СОХРАНЕНИЕ В GITHUB PAGES (Contents API)
+   ============================================================ */
+const GH_LS = {
+  owner:  'ceh_gh_owner',
+  repo:   'ceh_gh_repo',
+  branch: 'ceh_gh_branch',
+  path:   'ceh_gh_path',
+  token:  'ceh_gh_token'
+};
+
+(function initGhFields(){
+  const el = document.getElementById('ghOwner');
+  if(!el) return;
+  el.value = localStorage.getItem(GH_LS.owner) || 'hitech152-boop';
+  document.getElementById('ghRepo').value   = localStorage.getItem(GH_LS.repo)   || 'cex';
+  document.getElementById('ghBranch').value = localStorage.getItem(GH_LS.branch) || 'main';
+  document.getElementById('ghPath').value   = localStorage.getItem(GH_LS.path)   || 'index.html';
+  document.getElementById('ghToken').value  = localStorage.getItem(GH_LS.token)  || '';
+})();
+
+function b64encodeUtf8(str){
+  return btoa(unescape(encodeURIComponent(str)));
+}
+function b64decodeUtf8(b64){
+  return decodeURIComponent(escape(atob(String(b64).replace(/\n/g, ''))));
+}
+
+async function ghApi(path, opts = {}){
+  const token = localStorage.getItem(GH_LS.token) || '';
+  if(!token) throw new Error('Не указан GitHub токен');
+  const res = await fetch('https://api.github.com' + path, {
+    ...opts,
+    headers: {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(opts.headers || {})
+    }
+  });
+  let data = null;
+  try { data = await res.json(); } catch(e){}
+  if(!res.ok) throw new Error((data && data.message) || ('HTTP ' + res.status));
+  return data;
+}
+
+async function saveToGitHub(){
+  const status = document.getElementById('ghSaveStatus');
+  const owner  = document.getElementById('ghOwner').value.trim();
+  const repo   = document.getElementById('ghRepo').value.trim();
+  const branch = document.getElementById('ghBranch').value.trim() || 'main';
+  const path   = document.getElementById('ghPath').value.trim()   || 'index.html';
+  const token  = document.getElementById('ghToken').value.trim();
+
+  if(!owner || !repo || !token){
+    return alert('Заполните Owner, Repo и GitHub Token');
+  }
+
+  localStorage.setItem(GH_LS.owner,  owner);
+  localStorage.setItem(GH_LS.repo,   repo);
+  localStorage.setItem(GH_LS.branch, branch);
+  localStorage.setItem(GH_LS.path,   path);
+  localStorage.setItem(GH_LS.token,  token);
+
+  const btn = document.getElementById('btnSaveGitHub');
+  btn.disabled = true;
+  const oldTxt = btn.textContent;
+  btn.textContent = 'Сохранение…';
+
+  try {
+    status.textContent = '① Чтение файла из GitHub…';
+    const info = await ghApi(
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}` +
+      `/contents/${encodeURIComponent(path)}?ref=${encodeURIComponent(branch)}`
+    );
+    const sha = info.sha;
+    const currentHtml = b64decodeUtf8(info.content || '');
+
+    status.textContent = '② Подготовка данных…';
+    state._savedAt = new Date().toISOString();
+
+    const json   = safeJsonForScript(state);
+    const newTag = '<script type="application/json" id="ceh-data">' + json + '<\/script>';
+
+    let newHtml;
+    if(/<script type="application\/json" id="ceh-data">[\s\S]*?<\/script>/.test(currentHtml)){
+      newHtml = currentHtml.replace(
+        /<script type="application\/json" id="ceh-data">[\s\S]*?<\/script>/,
+        () => newTag
+      );
+    } else {
+      newHtml = currentHtml.replace(
+        /<script>\s*\/\* by KarpyukDA \*\//,
+        () => newTag + '\n<script>\n/* by KarpyukDA */'
+      );
+    }
+
+    if(newHtml === currentHtml){
+      status.textContent = 'Данные не изменились — сохранять нечего.';
+      return;
+    }
+
+    status.textContent = '③ Отправка коммита в GitHub…';
+    const message = 'update data · ' + new Date().toLocaleString('ru-RU');
+    await ghApi(
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}` +
+      `/contents/${encodeURIComponent(path)}`,
+      {
+        method: 'PUT',
+        body: JSON.stringify({
+          message,
+          content: b64encodeUtf8(newHtml),
+          sha,
+          branch
+        })
+      }
+    );
+
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+
+    const pagesUrl = `https://${owner}.github.io/${repo}/`;
+    status.innerHTML =
+      `✓ Коммит отправлен в <b>${esc(owner)}/${esc(repo)}@${esc(branch)}</b>.<br>` +
+      `GitHub Pages пересоберёт сайт через ~30–90 сек.<br>` +
+      `Сайт: <a href="${esc(pagesUrl)}" target="_blank" rel="noopener">${esc(pagesUrl)}</a>`;
+  } catch(err){
+    status.textContent = 'Ошибка: ' + err.message;
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = oldTxt;
+  }
+}
+
+document.getElementById('btnSaveGitHub')?.addEventListener('click', saveToGitHub);
+document.getElementById('btnGhForget')?.addEventListener('click', () => {
+  if(!confirm('Забыть токен из localStorage?')) return;
+  localStorage.removeItem(GH_LS.token);
+  document.getElementById('ghToken').value = '';
+});
+
+/* ============================================================
+   СОХРАНЕНИЕ В ЛОКАЛЬНЫЙ ФАЙЛ (резервный режим)
+   ============================================================ */
+async function saveToHTML(){
+  const status = document.getElementById('htmlSaveStatus');
+  status.textContent = 'Подготовка…';
+
+  const html = buildHtmlWithState();
+
+  if('showSaveFilePicker' in window){
+    try {
+      status.textContent = 'Выберите файл для сохранения…';
+      const handle = await window.showSaveFilePicker({
+        suggestedName: 'index.html',
+        types: [{ description: 'HTML-файл', accept: { 'text/html': ['.html'] } }]
+      });
+      const w = await handle.createWritable();
+      await w.write(html);
+      await w.close();
+      status.innerHTML = `✓ Сохранено в файл <b>${esc(handle.name)}</b> · ${new Date().toLocaleString('ru-RU')}`;
+      return;
+    } catch(err){
+      if(err && err.name === 'AbortError'){
+        status.textContent = 'Сохранение отменено.';
+        return;
+      }
+      console.warn('showSaveFilePicker failed, fallback:', err);
+    }
+  }
+
+  status.textContent = 'Скачивание файла…';
+  const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  status.innerHTML = `✓ Файл <b>index.html</b> скачан · ${new Date().toLocaleString('ru-RU')}<br>` +
+    `<small style="color:#92400e">Переместите его в папку проекта, заменив старый.</small>`;
+}
+document.getElementById('btnSaveHtml')?.addEventListener('click', saveToHTML);
+
+/* ============================================================
+   ОТПРАВКА JSON НА E-MAIL (FormSubmit.co)
+   ============================================================ */
+const EMAIL_LS_KEY = 'ceh_email_to';
+$('#emailTo').value = localStorage.getItem(EMAIL_LS_KEY) || '';
+$('#emailTo').addEventListener('change', () => {
+  localStorage.setItem(EMAIL_LS_KEY, $('#emailTo').value.trim());
+});
+
+async function sendBackupEmail(){
+  const email = $('#emailTo').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    return alert('Укажите корректный e-mail');
+  }
+  localStorage.setItem(EMAIL_LS_KEY, email);
+
+  const subject = ($('#emailSubject').value.trim() || 'Цех — резервная копия') + ' · ' + todayISO();
+  const json = JSON.stringify(state, null, 2);
+
+  const btn = $('#btnEmailJson');
+  const status = $('#emailStatus');
+  btn.disabled = true;
+  const oldTxt = btn.textContent;
+  btn.textContent = 'Отправка…';
+  status.textContent = '';
+
+  try{
+    const fd = new FormData();
+    fd.append('_subject', subject);
+    fd.append('_template', 'box');
+    fd.append('_captcha', 'false');
+    fd.append('email', email);
+    fd.append('date', todayISO());
+    fd.append('stats',
+      `Приход: ${state.prihod.length} · Расход: ${state.rashod.length} · ` +
+      `Тех.Лист: ${state.tehlist.length} · Титулы: ${state.titles.length} · ` +
+      `Заявители: ${state.applicants.length}`);
+    fd.append('json', json);
+
+    const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: fd
+    });
+    const data = await res.json().catch(() => ({}));
+    const ok = data.success === true || data.success === 'true';
+    if(!ok) throw new Error(data.message || ('HTTP ' + res.status));
+
+    status.innerHTML = '✓ Запрос отправлен на <b>' + esc(email) + '</b>. ' +
+      'Проверьте почту (включая «Спам»). Если это первая отправка — ' +
+      'подтвердите адрес по ссылке из письма FormSubmit и нажмите кнопку ещё раз.';
+  }catch(err){
+    const useMailto = confirm(
+      'Не удалось отправить автоматически: ' + err.message + '\n\n' +
+      'Открыть почтовый клиент с JSON в теле письма?\n' +
+      '(Если JSON большой — он может не поместиться в mailto; тогда лучше скачать файл и приложить вручную.)'
+    );
+    if(useMailto){
+      const subj = encodeURIComponent(subject);
+      const body = encodeURIComponent(json);
+      const href = `mailto:${email}?subject=${subj}&body=${body}`;
+      if(href.length > 1800){
+        alert('JSON слишком большой для mailto.\nСкачайте файл кнопкой «Скачать JSON» и приложите вручную.');
+      } else {
+        window.location.href = href;
+      }
+    }
+    status.textContent = 'Отправка не удалась: ' + err.message;
+  }finally{
+    btn.disabled = false;
+    btn.textContent = oldTxt;
+  }
+}
+$('#btnEmailJson').addEventListener('click', sendBackupEmail);
+$('#btnEmailDownloadFirst').addEventListener('click', () => $('#btnExport').click());
+
+/* ============================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
+(async function init(){
+  const onGitHubPages = /\.github\.io$/i.test(location.hostname);
+  const badge = document.getElementById('modeBadge');
+  if(onGitHubPages){
+    badge.textContent = 'GitHub Pages';
+    badge.style.background = '#dbeafe';
+    badge.style.color = '#1e40af';
+  } else if(SERVER_MODE){
+    badge.textContent = 'сервер · ' + location.host;
+    badge.style.background = '#dcfce7';
+    badge.style.color = '#166534';
+  } else {
+    badge.textContent = 'локально (файл)';
+    badge.style.background = '#e2e8f0';
+    badge.style.color = '#475569';
+  }
+
+  let saved = null;
+  let source = '—';
+
+  if(onGitHubPages){
+    const embedded = loadEmbedded();
+    const local    = load();
+    const embT = embedded && embedded._savedAt ? Date.parse(embedded._savedAt) : 0;
+    const locT = local    && local._savedAt    ? Date.parse(local._savedAt)    : 0;
+
+    if(local && locT > embT){
+      const useLocal = confirm(
+        'В браузере есть локальные изменения новее, чем на GitHub Pages.\n\n' +
+        'OK — загрузить их (на GitHub пока НЕ отправлены).\n' +
+        'Cancel — взять данные с GitHub Pages.'
+      );
+      if(useLocal){ saved = local; source = 'localStorage (не отправлено на GitHub)'; }
+    }
+    if(!saved && embedded){ saved = embedded; source = 'встроено в HTML (GitHub Pages)'; }
+    if(!saved && local){ saved = local; source = 'localStorage'; }
+  } else {
+    if(SERVER_MODE){
+      saved = await loadFromServer();
+      if(saved) source = 'сервер';
+    }
+    if(!saved){ saved = load(); if(saved) source = 'localStorage'; }
+    if(!saved){ saved = loadEmbedded(); if(saved) source = 'встроено в HTML'; }
+  }
+  if(!saved){ saved = seedState(); source = 'демо-данные'; }
+
+  state = saved;
+
+  document.getElementById('p_date').value = todayISO();
+  document.getElementById('r_date').value = todayISO();
+  renderAll();
+  updateRashodTotal();
+
+  const statLine = document.getElementById('statLine');
+  if(statLine) statLine.textContent += '  ·  источник: ' + source;
+
+  console.log('%cЦех — учёт v2 · by KarpyukDA',
+              'color:#2563eb;font-weight:bold;font-size:14px');
+  console.log('Источник данных:', source);
+  if(onGitHubPages){
+    console.log('%cGitHub Pages режим — используйте кнопку «🌐 Сохранить на GitHub Pages» в Настройках',
+                'color:#1e40af;font-weight:bold');
+  }
+})();
+</script>
+</body>
+</html>
