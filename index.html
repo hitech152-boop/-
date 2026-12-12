@@ -328,8 +328,7 @@ a:hover{text-decoration:underline}
       <b>Нужен Personal Access Token</b> (fine-grained, только права
       <code>Contents: Read and write</code> на репозиторий <code>hitech152-boop/cex</code>).
       Токен хранится в <code>localStorage</code> этого браузера.<br>
-      <span style="color:#b91c1c">⚠ Токен виден в DevTools. Не используйте на чужом ПК
-      и не показывайте скриншоты настроек.</span>
+      <span style="color:#b91c1c">⚠ Токен виден в DevTools. Не используйте на чужом ПК.</span>
     </p>
     <div class="form-grid">
       <label>Owner <input id="ghOwner" placeholder="hitech152-boop"></label>
@@ -347,10 +346,6 @@ a:hover{text-decoration:underline}
 
   <div class="card">
     <h2>💾 Сохранение данных в локальный файл</h2>
-    <p class="hint">
-      Резервный вариант — встраивает данные прямо в выбранный/скачанный HTML-файл.
-      Работает без интернета и без токена.
-    </p>
     <div class="toolbar">
       <button class="btn ghost" type="button" id="btnSaveHtml">💾 Сохранить в локальный index.html</button>
       <span class="hint" id="htmlSaveStatus" style="margin:0"></span>
@@ -358,8 +353,8 @@ a:hover{text-decoration:underline}
   </div>
 
   <div class="card">
-    <h2>Резервная копия (JSON)</h2>
-    <p class="hint">Резервный формат — JSON. Полностью совместим с нативной (Python) версией Workshop1.py.</p>
+    <h2>Импорт / Экспорт (JSON)</h2>
+    <p class="hint">Полностью совместим с нативной версией Workshop1.py. При импорте можно выбрать режим: объединить с текущими данными или заменить их.</p>
     <div class="toolbar">
       <button class="btn primary" type="button" id="btnExport">Скачать JSON</button>
       <label class="btn ghost" style="display:inline-flex;align-items:center;gap:8px">
@@ -372,12 +367,6 @@ a:hover{text-decoration:underline}
 
   <div class="card">
     <h2>Отправка резервной копии на e-mail</h2>
-    <p class="hint">
-      Отправка идёт через <b>FormSubmit.co</b> — бесплатный сервис без регистрации и API-ключей.
-      При <b>первой</b> отправке на указанный адрес придёт письмо-подтверждение — перейдите
-      по ссылке, после чего последующие отправки будут доставляться сразу.
-      Данные идут через сторонний сервис — учитывайте это при работе с чувствительной информацией.
-    </p>
     <form id="emailForm" class="form-grid" onsubmit="return false">
       <label>E-mail получателя <input type="email" id="emailTo" placeholder="you@example.com"></label>
       <label>Тема <input id="emailSubject" placeholder="Цех — резервная копия"></label>
@@ -406,12 +395,7 @@ a:hover{text-decoration:underline}
   <span class="author">by <b>KarpyukDA</b></span>
 </footer>
 
-<!-- ============================================================
-     ВСТРОЕННЫЕ ДАННЫЕ. Обновляется кнопкой
-     «🌐 Сохранить на GitHub Pages» или «💾 Сохранить в локальный index.html».
-     Значение null = данных нет (будут взяты из localStorage или демо).
-     ============================================================ -->
-<script type="application/json" id="ceh-data">{"seq":1100,"prihod":[],"rashod":[],"tehlist":[],"titles":[{"id":1,"title":"L03-87-030","object":"L03-87D03","description":"Резервуар горячего масла"},{"id":2,"title":"L1-23-010","object":"L1-41D04","description":"Ресивер ТСХ"},{"id":3,"title":"L1-12-010","object":"L1-12D03","description":"Емкость испарения амина СД"},{"id":4,"title":"L03-93-020","object":"L03-93D01A","description":"РВС-1"},{"id":5,"title":"L03-93-030","object":"L03-93D01B","description":"РВС-2"},{"id":6,"title":"L03-97-050","object":"L03-97D05","description":"Емкость дегазации загрязненной технологической сточной воды"},{"id":7,"title":"L03-97-050","object":"L03-97D01","description":"Емкость дегазации сточной воды"},{"id":8,"title":"L03-06-010","object":"L03-06D01","description":"Буферная ёмкость пропана"},{"id":9,"title":"L03-83-020","object":"L03-83D01A","description":"Емкость хранения деминерализованной воды"},{"id":10,"title":"L03-83-020","object":"L03-83D01B","description":"Емкость хранения деминерализованной воды"},{"id":11,"title":"L03-84-010","object":"L03-84E02A","description":"Подогреватель топливного газа низкого давления"},{"id":12,"title":"L03-84-010","object":"L03-84E02B","description":"Подогреватель топливного газа низкого давления"},{"id":13,"title":"L03-84-010","object":"L03-84D01","description":"Буферная емкость топливного газа ВД"},{"id":14,"title":"L03-84-010","object":"L03-84D02","description":"Буферная емкость топливного газа НД"},{"id":15,"title":"L03-84-010","object":"L03-84E01A","description":"Нагреватель пусковой топливного газа"},{"id":16,"title":"L03-84-010","object":"L03-84E01B","description":"Нагреватель пусковой топливного газа"},{"id":17,"title":"L03-87-020","object":"L03-87D02","description":"Дренажная емкость горячего масла"},{"id":18,"title":"L03-87-020","object":"L03-87S01","description":"Фильтр горячего масла, Вертикальный картриджный фильтр"},{"id":19,"title":"L03-87-020","object":"L03-87D01","description":"Расширительная емкость горячего масла"},{"id":20,"title":"L03-87-020","object":"L03-87P01A","description":"Насос циркуляции горячего масла ВТ"},{"id":21,"title":"L03-87-020","object":"L03-87P01B","description":"Насос циркуляции горячего масла ВТ"},{"id":22,"title":"L03-87-020","object":"L03-87P01C","description":"Насос циркуляции горячего масла ВТ"},{"id":23,"title":"L03-87-020","object":"L03-87P02A","description":"Насос циркуляции горячего масла НТ"},{"id":24,"title":"L03-87-020","object":"L03-87P02B","description":"Насос циркуляции горячего масла НТ"},{"id":25,"title":"L03-87-020","object":"L03-87P04A","description":"Дренажный насос горячего масла"},{"id":26,"title":"L03-87-020","object":"L03-87P04B","description":"Дренажный насос горячего масла"},{"id":27,"title":"L03-87-020","object":"L03-87E01","description":"Подогреватель горячего масла"},{"id":28,"title":"L03-87-020","object":"L03-87S02A","description":"Входной фильтр насоса циркуляции масла ВТ"},{"id":29,"title":"L03-87-020","object":"L03-87S02B","description":"Входной фильтр насоса циркуляции масла ВТ"},{"id":30,"title":"L03-87-020","object":"L03-87S02С","description":"Входной фильтр насоса циркуляции масла ВТ"},{"id":31,"title":"L03-87-020","object":"L03-87S03A","description":"Входной фильтр насоса циркуляции масла НТ"},{"id":32,"title":"L03-87-020","object":"L03-87S03B","description":"Входной фильтр насоса циркуляции масла НТ"},{"id":33,"title":"L03-89-110","object":"L03-89D01","description":"Расходная емкость дизельного топлива"},{"id":34,"title":"L03-89-120","object":"L03-89D02","description":"Расходная емкость дизельного топлива"},{"id":35,"title":"L03-89-130","object":"L03-89D03","description":"Расходная емкость дизельного топлива"},{"id":36,"title":"L03-90-010","object":"L03-90FL001","description":"Факельный ствол"},{"id":37,"title":"L03-90-010","object":"L03-90FL002","description":"Факельный ствол"},{"id":38,"title":"L03-90-010","object":"L03-90FL003","description":"Факельный ствол"},{"id":39,"title":"L03-90-020","object":"L03-91D02","description":"Емкость дренажная"},{"id":40,"title":"L03-90-020","object":"L03-91D01A","description":"Сепаратор холодного факела"},{"id":41,"title":"L03-90-020","object":"L03-91D01B","description":"Сепаратор холодного факела"},{"id":42,"title":"L03-90-020","object":"L03-91D01C","description":"Сепаратор холодного факела"},{"id":43,"title":"L03-90-020","object":"L03-91E01A","description":"Испаритель конденсата холодных сбросов"},{"id":44,"title":"L03-90-020","object":"L03-91E01B","description":"Испаритель конденсата холодных сбросов"},{"id":45,"title":"L03-90-030","object":"L03-90D01A","description":"Сепаратор теплого факела"},{"id":46,"title":"L03-90-030","object":"L03-90D01B","description":"Сепаратор теплого факела"},{"id":47,"title":"L03-94-001","object":"L03-94E02A","description":"Электрический нагреватель азота"},{"id":48,"title":"L03-94-001","object":"L03-94E02B","description":"Электрический нагреватель азота"},{"id":49,"title":"L03-94-001","object":"L03-95D01A","description":"Буферная емкость воздуха КИП НД"},{"id":50,"title":"L03-94-001","object":"L03-95D01B","description":"Буферная емкость воздуха КИП НД"},{"id":51,"title":"L03-94-001","object":"L03-95D02A","description":"Буферная ёмкость воздуха КИП высокого давления"},{"id":52,"title":"L03-94-001","object":"L03-95D02B","description":"Буферная ёмкость воздуха КИП высокого давления"},{"id":53,"title":"L03-94-001","object":"L03-95D02C","description":"Проверить на складе комплек-я"},{"id":54,"title":"L03-94-001","object":"L03-95A11A","description":"Адсорбер"},{"id":55,"title":"L03-94-001","object":"L03-95A11B","description":"Адсорбер"},{"id":56,"title":"L03-94-001","object":"L03-95A21A","description":"Адсорбер"},{"id":57,"title":"L03-94-001","object":"L03-95A21B","description":"Адсорбер"},{"id":58,"title":"L03-94-001","object":"L03-95E01A","description":"Воздухонагреватель"},{"id":59,"title":"L03-94-001","object":"L03-95E01B","description":"Воздухонагреватель"},{"id":60,"title":"L03-94-001","object":"L03-95E01C","description":"Воздухонагреватель"},{"id":61,"title":"L03-94-001","object":"L03-95E11","description":"Электронагреватель модуля очистки воздуха"},{"id":62,"title":"L03-94-001","object":"L03-95E21","description":"Электронагреватель модуля очистки воздуха"},{"id":63,"title":"L03-94-001","object":"L03-95D04","description":"Буферная емкость для воды"},{"id":64,"title":"L03-94-070","object":"L03-95D05A","description":"Ресивер воздуха ВД"},{"id":65,"title":"L03-94-070","object":"L03-95D05B","description":"Ресивер воздуха ВД"},{"id":66,"title":"L03-94-070","object":"L03-95D05C","description":"Ресивер воздуха ВД"},{"id":67,"title":"L03-94-070","object":"L03-95D05D","description":"Ресивер воздуха ВД"},{"id":68,"title":"L03-94-070","object":"L03-95D05E","description":"Ресивер воздуха ВД"},{"id":69,"title":"L1-05-010","object":"L1-05E01","description":"Подогреватель сырьевого газа"},{"id":70,"title":"L1-12-010","object":"L1-12T01","description":"Колонна промывки от амина"},{"id":71,"title":"L1-12-010","object":"L1-12T02","description":"Отпарная колонна амина"},{"id":72,"title":"L1-12-010","object":"L1-12S01","description":"Фильтр тощего амина"},{"id":73,"title":"L1-12-010","object":"L1-12S02","description":"Фильтр доочистки амина"},{"id":74,"title":"L1-12-010","object":"L1-12S03","description":"Фильтр заполнения амина"},{"id":75,"title":"L1-12-010","object":"L1-12S04A","description":"Входной фильтр дожимного насоса тощего амина"},{"id":76,"title":"L1-12-010","object":"L1-12S04B","description":"Входной фильтр дожимного насоса тощего амина"},{"id":77,"title":"L1-12-010","object":"L1-12E03","description":"Теплообменник амина"},{"id":78,"title":"L1-12-010","object":"L1-12E01","description":"Подогреватель сырьевого газа"},{"id":79,"title":"L1-12-010","object":"L1-12E04","description":"Ребойлер отпарной колонны амина"},{"id":80,"title":"L1-12-010","object":"L1-12A01","description":"Адсорбер тяжелых углеводородов амина"},{"id":81,"title":"L1-12-010","object":"L1-12D01","description":"Емкость хранения амина"},{"id":82,"title":"L1-12-010","object":"L1-12D02","description":"Емкость флегмы отпарной колонны амина"},{"id":83,"title":"L1-12-010","object":"L1-12D04","description":"Буферная емкость амина"},{"id":84,"title":"L1-12-010","object":"L1-12P03A","description":"Дожимной насос тощего амина"},{"id":85,"title":"L1-12-010","object":"L1-12P03B","description":"Дожимной насос тощего амина"},{"id":86,"title":"L1-12-010","object":"L1-12P01A","description":"Дожимной насос тощего амина"},{"id":87,"title":"L1-12-010","object":"L1-12P01B","description":"Дожимной насос тощего амина"},{"id":88,"title":"L1-12-010","object":"L1-12P02A","description":"Насос флегмы отпарной колонны амина"},{"id":89,"title":"L1-12-010","object":"L1-12P02B","description":"Насос флегмы отпарной колонны амина"},{"id":90,"title":"L1-12-010","object":"L1-12P04A","description":"Циркуляционный насос воды"},{"id":91,"title":"L1-12-010","object":"L1-12P04B","description":"Циркуляционный насос воды"},{"id":92,"title":"L1-16-010","object":"L1-16A01A","description":"Адсорбер"},{"id":93,"title":"L1-16-010","object":"L1-16A01B","description":"Адсорбер"},{"id":94,"title":"L1-16-010","object":"L1-16A01C","description":"Адсорбер"},{"id":95,"title":"L1-16-010","object":"L1-16S01A","description":"Фильтр сухого газа"},{"id":96,"title":"L1-16-010","object":"L1-16S01B","description":"Фильтр сухого газа"},{"id":97,"title":"L1-16-010","object":"L1-16E01A","description":"Нагреватель регенерационного газа"},{"id":98,"title":"L1-16-010","object":"L1-16E01B","description":"Нагреватель регенерационного газа"},{"id":99,"title":"L1-16-010","object":"L1-16D01","description":"Сепаратор сырьевого газа"},{"id":100,"title":"L1-16-010","object":"L1-16D02","description":"Сепаратор газа регенерации"},{"id":101,"title":"L1-23-010","object":"L1-41D03","description":"Сепаратор рецикла ТСХ"},{"id":102,"title":"L1-23-010","object":"L1-23S01","description":"Входной фильтр  № 1 Предварительного охладителя I"},{"id":103,"title":"L1-23-010","object":"L1-23S02","description":"Входной фильтр  № 2 Предварительного охладителя I"},{"id":104,"title":"L1-23-010","object":"L1-23S03A","description":"Входной фильтр №3 Предварительного охладителя I"},{"id":105,"title":"L1-23-010","object":"L1-23S03B","description":"Входной фильтр №3 Предварительного охладителя I"},{"id":106,"title":"L1-23-010","object":"L1-23E01","description":"Предварительный охладитель I"},{"id":107,"title":"L1-23-010","object":"L1-23E02","description":"Предварительный охладитель II"},{"id":108,"title":"L1-41-020","object":"L1-41D01","description":"Входной сепаратор НД компрессора ТСХ"},{"id":109,"title":"L1-41-020","object":"L1-41D02","description":"Входной сепаратор CД компрессора ТСХ"},{"id":110,"title":"L1-42-030","object":"L1-42E01","description":"Холодильник ХСХ СД"},{"id":111,"title":"L1-42-030","object":"L1-23P01A","description":"Насос СПГ"},{"id":112,"title":"L1-42-030","object":"L1-23P01B","description":"Насос СПГ"},{"id":113,"title":"L1-42-030","object":"L1-23D01","description":"Ёмкость конечного испарения"},{"id":114,"title":"L1-42-030","object":"L1-42D04","description":"Ресивер ХСХ"},{"id":115,"title":"L1-42-030","object":"L1-42D01","description":"Входной сепаратор компрессора XCX НД"},{"id":116,"title":"L1-42-030","object":"L1-42D03","description":"Входной сепаратор компрессора ХСХ ВД"},{"id":117,"title":"L1-42-030","object":"L1-42D02","description":"Входной сепаратор компрессора ХСХ СД"},{"id":118,"title":"L1-42-030","object":"L1-23E03","description":"Ожижитель/переохладитель"},{"id":119,"title":"L1-42-030","object":"L1-23S04A","description":"Входной фильтр насоса СПГ"},{"id":120,"title":"L1-42-030","object":"L1-23S04B","description":"Входной фильтр насоса СПГ"},{"id":121,"title":"L1-42-030","object":"L1-42S01","description":"Входной фильтр Холодильника ХСХ СД"},{"id":122,"title":"L3-05-010","object":"L3-05E01","description":"Подогреватель сырьевого газа"},{"id":123,"title":"L3-12-010","object":"L3-12T01","description":"Колонна промывки от амина"},{"id":124,"title":"L3-12-010","object":"L3-12T02","description":"Отпарная колонна амина"},{"id":125,"title":"L3-12-010","object":"L3-12S01","description":"Фильтр тощего амина"},{"id":126,"title":"L3-12-010","object":"L3-12S02","description":"Фильтр доочистки амина"},{"id":127,"title":"L3-12-010","object":"L3-12S03","description":"Фильтр заполнения амина"},{"id":128,"title":"L3-12-010","object":"L3-12S04A","description":"Входной фильтр дожимного насоса тощего амина"},{"id":129,"title":"L3-12-010","object":"L3-12S04B","description":"Входной фильтр дожимного насоса тощего амина"},{"id":130,"title":"L3-12-010","object":"L3-12E03","description":"Теплообменник амина"},{"id":131,"title":"L3-12-010","object":"L3-12E01","description":"Подогреватель сырьевого газа"},{"id":132,"title":"L3-12-010","object":"L3-12E04","description":"Ребойлер отпарной колонны амина"},{"id":133,"title":"L3-12-010","object":"L3-12A01","description":"Адсорбер тяжелых углеводородов амина"},{"id":134,"title":"L3-12-010","object":"L3-12D01","description":"Емкость хранения амина"},{"id":135,"title":"L3-12-010","object":"L3-12D02","description":"Емкость флегмы отпарной колонны амина"},{"id":136,"title":"L3-12-010","object":"L3-12D03","description":"Емкость испарения амина СД"},{"id":137,"title":"L3-12-010","object":"L3-12D04","description":"Буферная емкость амина"},{"id":138,"title":"L3-12-010","object":"L3-12P03A","description":"Дожимной насос тощего амина"},{"id":139,"title":"L3-12-010","object":"L3-12P03B","description":"Дожимной насос тощего амина"},{"id":140,"title":"L3-12-010","object":"L3-12P01A","description":"Дожимной насос тощего амина"},{"id":141,"title":"L3-12-010","object":"L3-12P01B","description":"Дожимной насос тощего амина"},{"id":142,"title":"L3-12-010","object":"L3-12P02A","description":"Насос флегмы отпарной колонны амина"},{"id":143,"title":"L3-12-010","object":"L3-12P02B","description":"Насос флегмы отпарной колонны амина"},{"id":144,"title":"L3-12-010","object":"L3-12P04A","description":"Циркуляционный насос воды"},{"id":145,"title":"L3-12-010","object":"L3-12P04B","description":"Циркуляционный насос воды"},{"id":146,"title":"L3-16-010","object":"L3-16A01A","description":"Адсорбер"},{"id":147,"title":"L3-16-010","object":"L3-16A01B","description":"Адсорбер"},{"id":148,"title":"L3-16-010","object":"L3-16A01C","description":"Адсорбер"},{"id":149,"title":"L3-16-010","object":"L3-16S01A","description":"Фильтр сухого газа"},{"id":150,"title":"L3-16-010","object":"L3-16S01B","description":"Фильтр сухого газа"},{"id":151,"title":"L3-16-010","object":"L3-16E01A","description":"Нагреватель регенерационного газа"},{"id":152,"title":"L3-16-010","object":"L3-16E01B","description":"Нагреватель регенерационного газа"},{"id":153,"title":"L3-16-010","object":"L3-16D01","description":"Сепаратор сырьевого газа"},{"id":154,"title":"L3-16-010","object":"L3-16D02","description":"Сепаратор газа регенерации"},{"id":155,"title":"L3-23-010","object":"L3-41D03","description":"Сепаратор рецикла ТСХ"},{"id":156,"title":"L3-23-010","object":"L3-41D04","description":"Ресивер ТСХ"},{"id":157,"title":"L3-23-010","object":"L3-23S01","description":"Входной фильтр трубного пространства № 1"},{"id":158,"title":"L3-23-010","object":"L3-23S02","description":"Входной фильтр трубного пространства № 2"},{"id":159,"title":"L3-23-010","object":"L3-23S03A","description":"L3-23S03 Входной фильтр трубного пространства №3"},{"id":160,"title":"L3-23-010","object":"L3-23S03B","description":"L3-23S03 Входной фильтр трубного пространства №3"},{"id":161,"title":"L3-23-010","object":"L3-23E01","description":"Предварительный охладитель I"},{"id":162,"title":"L3-23-010","object":"L3-23E02","description":"Предварительный охладитель II"},{"id":163,"title":"L3-41-020","object":"L3-41D01","description":"Входной сепаратор НД компрессора ТСХ"},{"id":164,"title":"L3-41-020","object":"L3-41D02","description":"Входной сепаратор CД компрессора ТСХ"},{"id":165,"title":"L3-42-030","object":"L3-42E01","description":"Холодильник ХСХ СД"},{"id":166,"title":"L3-42-030","object":"L3-23P01A","description":"Насос СПГ"},{"id":167,"title":"L3-42-030","object":"L3-23P01B","description":"Насос СПГ"},{"id":168,"title":"L3-42-030","object":"L3-23D01","description":"Ёмкость конечного испарения"},{"id":169,"title":"L3-42-030","object":"L3-42D04","description":"Ресивер ХСХ"},{"id":170,"title":"L3-42-030","object":"L3-42D01","description":"Входной сепаратор компрессора XCX НД"},{"id":171,"title":"L3-42-030","object":"L3-42D03","description":"Входной сепаратор компрессора ХСХ ВД"},{"id":172,"title":"L3-42-030","object":"L3-42D02","description":"Входной сепаратор компрессора ХСХ СД"},{"id":173,"title":"L3-42-030","object":"L3-23E03","description":"Ожижитель/переохладитель"},{"id":174,"title":"L3-42-030","object":"L3-23S04A","description":"Входной фильтр насоса СПГ"},{"id":175,"title":"L3-42-030","object":"L3-23S04B","description":"Входной фильтр насоса СПГ"},{"id":176,"title":"L3-42-030","object":"L3-42S01","description":"Входной фильтр Холодильника ХСХ СД"}],"applicants":[{"id":1001,"org":"ВелестройМонтаж","name":"Белич Драган","workType":"Отделочные работы"},{"id":1002,"org":"ВелестройМонтаж","name":"Закаев Ислам Юнусович","workType":"ВЗиС"},{"id":1003,"org":"ВелестройМонтаж","name":"Маркович Неделько","workType":"Отделочные работы"},{"id":1004,"org":"ВелестройМонтаж","name":"Стеванович Горан","workType":"ВЗиС"},{"id":1005,"org":"ВелестройМонтаж","name":"Стойковски Мариян","workType":"Отделочные работы"},{"id":1006,"org":"ВелестройМонтаж","name":"Стаменкович Бане","workType":"Теплоизоляция"},{"id":1007,"org":"ВелестройМонтаж","name":"Богатырев Александр Валерьевич","workType":"Теплоизоляция"},{"id":1008,"org":"ВелестройМонтаж","name":"ВЗиС","workType":"ВЗиС"},{"id":1009,"org":"ВелестройМонтаж","name":"Симеунович Любиша","workType":"Отделочные работы"},{"id":1010,"org":"ВелестройМонтаж","name":"Karuppiah Rajangam (Каруппиах Раджангам)","workType":"Теплоизоляция"},{"id":1011,"org":"ВелестройМонтаж","name":"Божич Дарко","workType":"Отделочные работы"},{"id":1012,"org":"ВелестройМонтаж","name":"Шуляк Дмитрий Александрович","workType":"Отделочные работы"},{"id":1013,"org":"ВелестройМонтаж","name":"Савич Марио","workType":"НВК"},{"id":1014,"org":"ВелестройМонтаж","name":"Кашарин Александр Игоревич","workType":"Теплоизоляция"},{"id":1015,"org":"ВелестройМонтаж","name":"Ерофеев Михаил Анатольевич","workType":"Теплоизоляция"},{"id":1016,"org":"ВелестройМонтаж","name":"Рахманов Тимур","workType":"Теплоизоляция"},{"id":1017,"org":"ВелестройМонтаж","name":"Шарифов Баходур Умаркулович","workType":"Отделочные работы"},{"id":1018,"org":"ВелестройМонтаж","name":"Коршунов Виктор Александрович","workType":"Теплоизоляция"},{"id":1019,"org":"ВелестройМонтаж","name":"Гусев Алексей Вячеславович","workType":"Теплоизоляция"},{"id":1020,"org":"ВелестройМонтаж","name":"Тронин Михаил Валентинович","workType":"Теплоизоляция"},{"id":1021,"org":"ВелестройМонтаж","name":"Калиев Алтынбек Абжапарович","workType":"НВК"},{"id":1022,"org":"ВелестройМонтаж","name":"Митин Руслан","workType":"Теплоизоляция"},{"id":1023,"org":"ВелестройМонтаж","name":"Гусев Алексей Вячеславович (СПГ)","workType":"Теплоизоляция"},{"id":1024,"org":"ВелестройМонтаж","name":"Репкин Николай Николаевич(СтройСервис)","workType":"Отделочные работы"},{"id":1025,"org":"ВелестройМонтаж","name":"Карчев Алексей Леонидович","workType":"Теплоизоляция"},{"id":1026,"org":"ВелестройМонтаж","name":"Койчуманов Азамат Эсенович","workType":"НВК"},{"id":1027,"org":"ВелестройМонтаж","name":"Колядин Анатолий Владимирович","workType":"Отделочные работы"},{"id":1028,"org":"ВелестройМонтаж","name":"Тухматулин Радик Ранисович","workType":"Теплоизоляция"},{"id":1029,"org":"ВелестройМонтаж","name":"Садыгалиев Чубак Алмазбекович","workType":"НВК"},{"id":1030,"org":"ВелестройМонтаж","name":"Олзобоев Зорикто Аюрович","workType":"Отделочные работы"},{"id":1031,"org":"ВелестройМонтаж","name":"Сарыгулов Эрлан Сагымбекович (СПГ)","workType":"НВК"},{"id":1032,"org":"ВелестройМонтаж","name":"Аннамырадов Оразмырат","workType":"Отделочные работы"},{"id":1033,"org":"ВелестройМонтаж","name":"Леликов Михаил Васильевич","workType":"НВК"},{"id":1034,"org":"ВелестройМонтаж","name":"Бегматов Еркин Тажикулович","workType":"Теплоизоляция"},{"id":1035,"org":"ВелестройМонтаж","name":"Рубенян Артур Арутюнович","workType":"Теплоизоляция"},{"id":1036,"org":"ВелестройМонтаж","name":"Экбал Сйед Фархан","workType":"Теплоизоляция"},{"id":1037,"org":"ВелестройМонтаж","name":"Вучичевич Деян","workType":"Теплоизоляция"}],"_savedAt":"2026-12-12T14:17:46.478Z"}</script>
+<script type="application/json" id="ceh-data">null</script>
 
 <script>
 /* by KarpyukDA */
@@ -503,47 +487,21 @@ function seedState(){
   const A = (org, name, workType) => s.applicants.push({ id: s.seq++, org, name, workType });
   A('ООО «ВелесстройМонтаж»', 'Сывороткин С.А.', 'Теплоизоляция');
   A('ООО «СтройТех»',         'Петров П.П.',    'Отделочные работы');
-  A('ООО «МеталлСнаб»',       'Кузнецов А.М.',  'ВЗиС');
-  A('ООО «СтройКомплект»',    'Николаев И.В.',  'НВК');
 
   const Tt = (title, object, description) => s.titles.push({ id: s.seq++, title, object, description });
   Tt('P0-93-050', 'P0-93-050', 'Резервуар');
-  Tt('P0-93-030', 'P0-93-030', 'Резервуар');
-  Tt('P0-80-040', 'P0-80D01A', 'Ёмкость');
-  Tt('P0-84-010', 'P0-84-UHGAL-4234-B016B2G', 'Блок ёмкостей');
-  Tt('P0-84-010', 'P0-84-UHGAL-4238-B016B2G', 'Блок ёмкостей');
 
   const TT = (code, name, length, height, width, thickness, workType, normWaste, note='') =>
     s.tehlist.push({ id: s.seq++, code, name, length, height, width, thickness, workType, normWaste, note });
   TT('РЕЗ-1.0', 'Резервуар', 1000, 2000, 500, 1.0, 'Теплоизоляция', 0,  'базовая норма');
-  TT('РЕЗ-0.8', 'Резервуар', 1000, 2000, 500, 0.8, 'Теплоизоляция', 0);
-  TT('ЦЕП-1.0', 'Цеппилин',  500,  1500, 300, 1.0, 'Теплоизоляция', 5);
-  TT('КОР-1.0', 'Короб',     400,  800,  300, 1.0, 'Теплоизоляция', 5);
-  TT('ПРЯ-0.5', 'Прямик',    300,  1000, 200, 0.5, 'Теплоизоляция', 10);
-  TT('ФИТ-0.5', 'Фитинг',    200,  200,  200, 0.5, 'Теплоизоляция', 15);
 
   const P = (date, thickness, qty, workType, doc) =>
     s.prihod.push({ id: s.seq++, date, thickness, qty, workType, doc, note: '' });
   P('2024-09-20', 1.0, 3000, 'Теплоизоляция', 'ТН-1024');
-  P('2024-09-20', 0.8,  800, 'Теплоизоляция', 'ТН-1024');
-  P('2024-10-01', 1.0, 5000, 'Теплоизоляция', 'ТН-1103');
 
-  const R = (date, zayavka, org, zayavitel, titul, obekt, thickness, izdelie,
-             length, height, width, workType, supplyId, time, area, waste, dateVyp, dateVyvoz) =>
-    s.rashod.push({ id: s.seq++, date, zayavka, org, zayavitel, titul, obekt,
-                    thickness, izdelie, length, height, width, workType, supplyId,
-                    time, area, waste, dateVyp, dateVyvoz, note: '' });
-  const sup = s.prihod.map(p => p.id);
-  R('2024-09-27','З-0001','ООО «ВелесстройМонтаж»','Сывороткин С.А.','P0-93-050','P0-93-050',
-    1.0,'Резервуар',1000,2000,500,'Теплоизоляция',sup[0],10,14.5,0,'2024-09-27','2024-09-27');
-  R('2024-09-28','З-0002','ООО «ВелесстройМонтаж»','Сывороткин С.А.','P0-93-050','P0-93-050',
-    1.0,'Резервуар',1000,2000,500,'Теплоизоляция',sup[0],40,81,0,'2024-09-28','2024-09-28');
-  R('2024-10-02','З-0003','ООО «СтройТех»','Петров П.П.','P0-93-030','P0-93-030',
-    1.0,'Резервуар',1000,2000,500,'Отделочные работы',sup[2],145,34.03,0,'2024-10-02','2024-10-02');
   return s;
 }
 
-/* --- Загрузка / сохранение --- */
 function save(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
   if(SERVER_MODE && !/\.github\.io$/i.test(location.hostname)) pushToServer();
@@ -560,8 +518,7 @@ async function pushToServer(){
 }
 
 async function loadFromServer(){
-  if(!SERVER_MODE) return null;
-  if(/\.github\.io$/i.test(location.hostname)) return null;
+  if(!SERVER_MODE || /\.github\.io$/i.test(location.hostname)) return null;
   try {
     const r = await fetch('/api/state');
     if(!r.ok) return null;
@@ -621,7 +578,6 @@ function fixSeq(){
   state.seq = Math.max(state.seq || 1, mx + 1);
 }
 
-/* --- Сводная --- */
 function renderDashboard(){
   const thList = allThicknesses();
   const pBy = {}, rBy = {};
@@ -700,7 +656,6 @@ function renderDashboard(){
     <tbody>${rowsI.map(([k,v]) => `<tr><td><b>${esc(k)}</b></td><td class="num">${v.n}</td><td class="num">${fmt(v.v)}</td><td class="num">${fmt(v.t)}</td><td class="num">${v.t>0?fmt(v.v/v.t):'—'}</td></tr>`).join('') || `<tr><td colspan="5" class="empty">Нет данных</td></tr>`}</tbody>`;
 }
 
-/* --- Приход --- */
 function renderPrihod(){
   const rows = [...state.prihod].sort((a,b) => String(b.date||'').localeCompare(String(a.date||'')));
   $('#prihodBody').innerHTML = rows.map(p => `
@@ -716,7 +671,6 @@ function renderPrihod(){
   $('#prihodFoot').innerHTML = `<tr><td colspan="2">Итого</td><td class="num">${fmt(total)}</td><td colspan="4"></td></tr>`;
 }
 
-/* --- Расход --- */
 function renderRashod(){
   const q  = ($('#rashodSearch').value || '').toLowerCase().trim();
   const fT = $('#rashodFilterT').value;
@@ -769,7 +723,6 @@ function renderRashod(){
   $('#rashodFoot').innerHTML = `<tr><td colspan="9">Итого (${rows.length})</td><td class="num">${fmt(tA)}</td><td class="num">${fmt(tW)}</td><td class="num">${fmt(tA+tW)}</td><td class="num">${fmt(tT)}</td><td colspan="3"></td></tr>`;
 }
 
-/* --- Тех.Лист --- */
 function renderTehlist(){
   const rows = [...state.tehlist].sort((a,b) => (a.name||'').localeCompare(b.name||'','ru') || num(a.thickness) - num(b.thickness));
   $('#tehBody').innerHTML = rows.map(t => `
@@ -880,7 +833,6 @@ $('#tabs').addEventListener('click', e => {
   $$('.tab').forEach(s => s.classList.toggle('active', s.id === 'tab-' + b.dataset.tab));
 });
 
-/* --- Приход submit --- */
 $('#prihodForm').addEventListener('submit', e => {
   e.preventDefault();
   const rec = {
@@ -901,7 +853,6 @@ $('#p_cancel').addEventListener('click', () => {
   $('#p_submit').textContent = 'Добавить'; $('#p_cancel').hidden = true;
 });
 
-/* --- Расход: итог --- */
 function updateRashodTotal(){
   const t = num($('#r_area').value) + num($('#r_waste').value);
   $('#r_total').textContent = 'Итого: ' + fmt(t) + ' м²';
@@ -931,7 +882,6 @@ function fillOrgFromApplicant(){
 $('#r_zayavitel').addEventListener('change', fillOrgFromApplicant);
 $('#r_titul').addEventListener('change', refreshObjects);
 
-/* --- Расход submit --- */
 $('#rashodForm').addEventListener('submit', e => {
   e.preventDefault();
   const rec = {
@@ -966,7 +916,6 @@ $('#r_cancel').addEventListener('click', () => {
   $('#r_zayavkaLabel').textContent = ''; updateRashodTotal();
 });
 
-/* --- Тех.Лист submit --- */
 $('#tehForm').addEventListener('submit', e => {
   e.preventDefault();
   const rec = {
@@ -991,7 +940,6 @@ $('#t_cancel').addEventListener('click', () => {
   $('#t_submit').textContent = 'Добавить'; $('#t_cancel').hidden = true;
 });
 
-/* --- Титулы submit --- */
 $('#titleForm').addEventListener('submit', e => {
   e.preventDefault();
   const rec = { title: $('#ti_title').value.trim(), object: $('#ti_object').value.trim(), description: $('#ti_desc').value.trim() };
@@ -1007,7 +955,6 @@ $('#ti_cancel').addEventListener('click', () => {
   $('#ti_submit').textContent = 'Добавить'; $('#ti_cancel').hidden = true;
 });
 
-/* --- Заявители submit --- */
 $('#appForm').addEventListener('submit', e => {
   e.preventDefault();
   const rec = { org: $('#ap_org').value.trim(), name: $('#ap_name').value.trim(), workType: $('#ap_workType').value.trim() };
@@ -1024,7 +971,6 @@ $('#ap_cancel').addEventListener('click', () => {
   $('#ap_submit').textContent = 'Добавить'; $('#ap_cancel').hidden = true;
 });
 
-/* --- Делегирование кнопок --- */
 document.addEventListener('click', e => {
   const btn = e.target.closest('[data-act]');
   if(!btn) return;
@@ -1132,7 +1078,6 @@ document.addEventListener('click', e => {
   $(sel).addEventListener('change', renderRashod);
 });
 
-/* --- CSV --- */
 function downloadCSV(filename, rows){
   const csv = rows.map(r => r.map(c => {
     const s = String(c ?? '');
@@ -1171,7 +1116,6 @@ $('#rashodCsv').addEventListener('click', exportRashodCSV);
 $('#btnCsvP').addEventListener('click', exportPrihodCSV);
 $('#btnCsvR').addEventListener('click', exportRashodCSV);
 
-/* --- JSON --- */
 $('#btnExport').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
@@ -1179,18 +1123,47 @@ $('#btnExport').addEventListener('click', () => {
   a.download = 'ceh_backup_by_KarpyukDA_' + todayISO() + '.json';
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
+
+/* ОБНОВЛЕННАЯ ФУНКЦИЯ ИМПОРТА С ПОДДЕРЖКОЙ ОБЪЕДИНЕНИЯ */
 $('#importJson').addEventListener('change', e => {
   const f = e.target.files[0]; if(!f) return;
   const rd = new FileReader();
   rd.onload = () => {
     try{
       const obj = JSON.parse(rd.result);
-      if(!obj || !Array.isArray(obj.prihod) || !Array.isArray(obj.rashod)) throw new Error('неверная структура файла');
-      obj.tehlist = obj.tehlist || []; obj.titles = obj.titles || []; obj.applicants = obj.applicants || [];
-      obj.rashod.forEach(r => { if(r.length==null && r.height==null && r.width==null && r.dimensions){ r.length = r.dimensions; r.height=''; r.width=''; } });
-      obj.tehlist.forEach(t => { if(t.length==null && t.height==null && t.width==null && t.dimensions){ t.length = t.dimensions; t.height=''; t.width=''; } });
-      state = obj; renderAll();
-      alert('Данные загружены (by KarpyukDA)');
+      if(!obj) throw new Error('Файл пуст или повреждён');
+
+      const isMerge = confirm(
+        'Выберите режим импорта:\n\n' +
+        'ОК = ОБЪЕДИНИТЬ (добавить новые записи, старые сохранить).\n' +
+        'Отмена = ЗАМЕНИТЬ все текущие данные файлом.'
+      );
+
+      if(isMerge) {
+        let added = 0;
+        if (Array.isArray(obj.prihod)) { obj.prihod.forEach(p => { state.prihod.push({ ...p, id: uid() }); added++; }); }
+        if (Array.isArray(obj.rashod)) { obj.rashod.forEach(r => { state.rashod.push({ ...r, id: uid() }); added++; }); }
+        if (Array.isArray(obj.tehlist)) {
+          obj.tehlist.forEach(t => {
+            if(!t.code || !state.tehlist.some(ex => ex.code === t.code)) {
+              state.tehlist.push({ ...t, id: uid() }); added++;
+            }
+          });
+        }
+        if (Array.isArray(obj.titles)) { obj.titles.forEach(t => { state.titles.push({ ...t, id: uid() }); added++; }); }
+        if (Array.isArray(obj.applicants)) { obj.applicants.forEach(a => { state.applicants.push({ ...a, id: uid() }); added++; }); }
+        alert('Добавлено записей: ' + added);
+      } else {
+        if(!Array.isArray(obj.prihod) || !Array.isArray(obj.rashod)) throw new Error('Для полной замены файл должен содержать prihod и rashod');
+        obj.tehlist = obj.tehlist || []; obj.titles = obj.titles || []; obj.applicants = obj.applicants || [];
+        state = obj;
+        alert('Данные полностью заменены.');
+      }
+
+      state.rashod.forEach(r => { if(r.length==null && r.height==null && r.width==null && r.dimensions){ r.length = r.dimensions; r.height=''; r.width=''; } });
+      state.tehlist.forEach(t => { if(t.length==null && t.height==null && t.width==null && t.dimensions){ t.length = t.dimensions; t.height=''; t.width=''; } });
+
+      renderAll();
     }catch(err){ alert('Ошибка импорта: ' + err.message); }
   };
   rd.readAsText(f); e.target.value = '';
@@ -1206,9 +1179,6 @@ $('#btnClear').addEventListener('click', () => {
   renderAll();
 });
 
-/* ============================================================
-   УТИЛИТЫ ДЛЯ ВСТРАИВАНИЯ ДАННЫХ В HTML
-   ============================================================ */
 function safeJsonForScript(obj){
   return JSON.stringify(obj)
     .replace(/</g, '\\u003c')
@@ -1216,7 +1186,6 @@ function safeJsonForScript(obj){
     .replace(/&/g, '\\u0026');
 }
 
-/* Возвращает HTML с встроенным JSON (на базе ORIGINAL_HTML) */
 function buildHtmlWithState(){
   const json  = safeJsonForScript(state);
   const newTag = '<script type="application/json" id="ceh-data">' + json + '<\/script>';
@@ -1235,16 +1204,7 @@ function buildHtmlWithState(){
   return html;
 }
 
-/* ============================================================
-   СОХРАНЕНИЕ В GITHUB PAGES (Contents API)
-   ============================================================ */
-const GH_LS = {
-  owner:  'ceh_gh_owner',
-  repo:   'ceh_gh_repo',
-  branch: 'ceh_gh_branch',
-  path:   'ceh_gh_path',
-  token:  'ceh_gh_token'
-};
+const GH_LS = { owner: 'ceh_gh_owner', repo: 'ceh_gh_repo', branch: 'ceh_gh_branch', path: 'ceh_gh_path', token: 'ceh_gh_token' };
 
 (function initGhFields(){
   const el = document.getElementById('ghOwner');
@@ -1256,24 +1216,15 @@ const GH_LS = {
   document.getElementById('ghToken').value  = localStorage.getItem(GH_LS.token)  || '';
 })();
 
-function b64encodeUtf8(str){
-  return btoa(unescape(encodeURIComponent(str)));
-}
-function b64decodeUtf8(b64){
-  return decodeURIComponent(escape(atob(String(b64).replace(/\n/g, ''))));
-}
+function b64encodeUtf8(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64decodeUtf8(b64){ return decodeURIComponent(escape(atob(String(b64).replace(/\n/g, '')))); }
 
 async function ghApi(path, opts = {}){
   const token = localStorage.getItem(GH_LS.token) || '';
   if(!token) throw new Error('Не указан GitHub токен');
   const res = await fetch('https://api.github.com' + path, {
     ...opts,
-    headers: {
-      'Authorization': 'Bearer ' + token,
-      'Accept': 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      ...(opts.headers || {})
-    }
+    headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) }
   });
   let data = null;
   try { data = await res.json(); } catch(e){}
@@ -1289,277 +1240,155 @@ async function saveToGitHub(){
   const path   = document.getElementById('ghPath').value.trim()   || 'index.html';
   const token  = document.getElementById('ghToken').value.trim();
 
-  if(!owner || !repo || !token){
-    return alert('Заполните Owner, Repo и GitHub Token');
-  }
+  if(!owner || !repo || !token) return alert('Заполните Owner, Repo и GitHub Token');
 
-  localStorage.setItem(GH_LS.owner,  owner);
-  localStorage.setItem(GH_LS.repo,   repo);
-  localStorage.setItem(GH_LS.branch, branch);
-  localStorage.setItem(GH_LS.path,   path);
+  localStorage.setItem(GH_LS.owner,  owner); localStorage.setItem(GH_LS.repo,   repo);
+  localStorage.setItem(GH_LS.branch, branch); localStorage.setItem(GH_LS.path,   path);
   localStorage.setItem(GH_LS.token,  token);
 
   const btn = document.getElementById('btnSaveGitHub');
-  btn.disabled = true;
-  const oldTxt = btn.textContent;
-  btn.textContent = 'Сохранение…';
+  btn.disabled = true; const oldTxt = btn.textContent; btn.textContent = 'Сохранение…';
 
   try {
     status.textContent = '① Чтение файла из GitHub…';
-    const info = await ghApi(
-      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}` +
-      `/contents/${encodeURIComponent(path)}?ref=${encodeURIComponent(branch)}`
-    );
+    const info = await ghApi(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(path)}?ref=${encodeURIComponent(branch)}`);
     const sha = info.sha;
     const currentHtml = b64decodeUtf8(info.content || '');
 
     status.textContent = '② Подготовка данных…';
     state._savedAt = new Date().toISOString();
-
-    const json   = safeJsonForScript(state);
+    const json = safeJsonForScript(state);
     const newTag = '<script type="application/json" id="ceh-data">' + json + '<\/script>';
 
     let newHtml;
     if(/<script type="application\/json" id="ceh-data">[\s\S]*?<\/script>/.test(currentHtml)){
-      newHtml = currentHtml.replace(
-        /<script type="application\/json" id="ceh-data">[\s\S]*?<\/script>/,
-        () => newTag
-      );
+      newHtml = currentHtml.replace(/<script type="application\/json" id="ceh-data">[\s\S]*?<\/script>/, () => newTag);
     } else {
-      newHtml = currentHtml.replace(
-        /<script>\s*\/\* by KarpyukDA \*\//,
-        () => newTag + '\n<script>\n/* by KarpyukDA */'
-      );
+      newHtml = currentHtml.replace(/<script>\s*\/\* by KarpyukDA \*\//, () => newTag + '\n<script>\n/* by KarpyukDA */');
     }
 
     if(newHtml === currentHtml){
-      status.textContent = 'Данные не изменились — сохранять нечего.';
-      return;
+      status.textContent = 'Данные не изменились — сохранять нечего.'; return;
     }
 
     status.textContent = '③ Отправка коммита в GitHub…';
     const message = 'update data · ' + new Date().toLocaleString('ru-RU');
-    await ghApi(
-      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}` +
-      `/contents/${encodeURIComponent(path)}`,
-      {
+    await ghApi(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(path)}`, {
         method: 'PUT',
-        body: JSON.stringify({
-          message,
-          content: b64encodeUtf8(newHtml),
-          sha,
-          branch
-        })
-      }
-    );
+        body: JSON.stringify({ message, content: b64encodeUtf8(newHtml), sha, branch })
+    });
 
     try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
 
     const pagesUrl = `https://${owner}.github.io/${repo}/`;
-    status.innerHTML =
-      `✓ Коммит отправлен в <b>${esc(owner)}/${esc(repo)}@${esc(branch)}</b>.<br>` +
-      `GitHub Pages пересоберёт сайт через ~30–90 сек.<br>` +
-      `Сайт: <a href="${esc(pagesUrl)}" target="_blank" rel="noopener">${esc(pagesUrl)}</a>`;
+    status.innerHTML = `✓ Коммит отправлен в <b>${esc(owner)}/${esc(repo)}@${esc(branch)}</b>.<br>GitHub Pages пересоберёт сайт через ~30–90 сек.<br>Сайт: <a href="${esc(pagesUrl)}" target="_blank" rel="noopener">${esc(pagesUrl)}</a>`;
   } catch(err){
-    status.textContent = 'Ошибка: ' + err.message;
-    console.error(err);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = oldTxt;
-  }
+    status.textContent = 'Ошибка: ' + err.message; console.error(err);
+  } finally { btn.disabled = false; btn.textContent = oldTxt; }
 }
-
 document.getElementById('btnSaveGitHub')?.addEventListener('click', saveToGitHub);
 document.getElementById('btnGhForget')?.addEventListener('click', () => {
   if(!confirm('Забыть токен из localStorage?')) return;
-  localStorage.removeItem(GH_LS.token);
-  document.getElementById('ghToken').value = '';
+  localStorage.removeItem(GH_LS.token); document.getElementById('ghToken').value = '';
 });
 
-/* ============================================================
-   СОХРАНЕНИЕ В ЛОКАЛЬНЫЙ ФАЙЛ (резервный режим)
-   ============================================================ */
 async function saveToHTML(){
   const status = document.getElementById('htmlSaveStatus');
   status.textContent = 'Подготовка…';
-
   const html = buildHtmlWithState();
-
   if('showSaveFilePicker' in window){
     try {
       status.textContent = 'Выберите файл для сохранения…';
-      const handle = await window.showSaveFilePicker({
-        suggestedName: 'index.html',
-        types: [{ description: 'HTML-файл', accept: { 'text/html': ['.html'] } }]
-      });
-      const w = await handle.createWritable();
-      await w.write(html);
-      await w.close();
+      const handle = await window.showSaveFilePicker({ suggestedName: 'index.html', types: [{ description: 'HTML-файл', accept: { 'text/html': ['.html'] } }] });
+      const w = await handle.createWritable(); await w.write(html); await w.close();
       status.innerHTML = `✓ Сохранено в файл <b>${esc(handle.name)}</b> · ${new Date().toLocaleString('ru-RU')}`;
       return;
     } catch(err){
-      if(err && err.name === 'AbortError'){
-        status.textContent = 'Сохранение отменено.';
-        return;
-      }
-      console.warn('showSaveFilePicker failed, fallback:', err);
+      if(err && err.name === 'AbortError'){ status.textContent = 'Сохранение отменено.'; return; }
     }
   }
-
   status.textContent = 'Скачивание файла…';
   const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'index.html';
-  a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'index.html'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-  status.innerHTML = `✓ Файл <b>index.html</b> скачан · ${new Date().toLocaleString('ru-RU')}<br>` +
-    `<small style="color:#92400e">Переместите его в папку проекта, заменив старый.</small>`;
+  status.innerHTML = `✓ Файл <b>index.html</b> скачан · ${new Date().toLocaleString('ru-RU')}`;
 }
 document.getElementById('btnSaveHtml')?.addEventListener('click', saveToHTML);
 
-/* ============================================================
-   ОТПРАВКА JSON НА E-MAIL (FormSubmit.co)
-   ============================================================ */
 const EMAIL_LS_KEY = 'ceh_email_to';
 $('#emailTo').value = localStorage.getItem(EMAIL_LS_KEY) || '';
-$('#emailTo').addEventListener('change', () => {
-  localStorage.setItem(EMAIL_LS_KEY, $('#emailTo').value.trim());
-});
+$('#emailTo').addEventListener('change', () => { localStorage.setItem(EMAIL_LS_KEY, $('#emailTo').value.trim()); });
 
 async function sendBackupEmail(){
   const email = $('#emailTo').value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-    return alert('Укажите корректный e-mail');
-  }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return alert('Укажите корректный e-mail');
   localStorage.setItem(EMAIL_LS_KEY, email);
 
   const subject = ($('#emailSubject').value.trim() || 'Цех — резервная копия') + ' · ' + todayISO();
   const json = JSON.stringify(state, null, 2);
 
-  const btn = $('#btnEmailJson');
-  const status = $('#emailStatus');
-  btn.disabled = true;
-  const oldTxt = btn.textContent;
-  btn.textContent = 'Отправка…';
-  status.textContent = '';
+  const btn = $('#btnEmailJson'); const status = $('#emailStatus');
+  btn.disabled = true; const oldTxt = btn.textContent; btn.textContent = 'Отправка…'; status.textContent = '';
 
   try{
     const fd = new FormData();
-    fd.append('_subject', subject);
-    fd.append('_template', 'box');
-    fd.append('_captcha', 'false');
-    fd.append('email', email);
-    fd.append('date', todayISO());
-    fd.append('stats',
-      `Приход: ${state.prihod.length} · Расход: ${state.rashod.length} · ` +
-      `Тех.Лист: ${state.tehlist.length} · Титулы: ${state.titles.length} · ` +
-      `Заявители: ${state.applicants.length}`);
+    fd.append('_subject', subject); fd.append('_template', 'box'); fd.append('_captcha', 'false');
+    fd.append('email', email); fd.append('date', todayISO());
+    fd.append('stats', `Приход: ${state.prihod.length} · Расход: ${state.rashod.length} · Тех.Лист: ${state.tehlist.length} · Титулы: ${state.titles.length} · Заявители: ${state.applicants.length}`);
     fd.append('json', json);
 
-    const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: fd
-    });
+    const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd });
     const data = await res.json().catch(() => ({}));
-    const ok = data.success === true || data.success === 'true';
-    if(!ok) throw new Error(data.message || ('HTTP ' + res.status));
+    if(!(data.success === true || data.success === 'true')) throw new Error(data.message || ('HTTP ' + res.status));
 
-    status.innerHTML = '✓ Запрос отправлен на <b>' + esc(email) + '</b>. ' +
-      'Проверьте почту (включая «Спам»). Если это первая отправка — ' +
-      'подтвердите адрес по ссылке из письма FormSubmit и нажмите кнопку ещё раз.';
+    status.innerHTML = '✓ Запрос отправлен на <b>' + esc(email) + '</b>. Проверьте почту (включая «Спам»).';
   }catch(err){
-    const useMailto = confirm(
-      'Не удалось отправить автоматически: ' + err.message + '\n\n' +
-      'Открыть почтовый клиент с JSON в теле письма?\n' +
-      '(Если JSON большой — он может не поместиться в mailto; тогда лучше скачать файл и приложить вручную.)'
-    );
-    if(useMailto){
-      const subj = encodeURIComponent(subject);
-      const body = encodeURIComponent(json);
-      const href = `mailto:${email}?subject=${subj}&body=${body}`;
-      if(href.length > 1800){
-        alert('JSON слишком большой для mailto.\nСкачайте файл кнопкой «Скачать JSON» и приложите вручную.');
-      } else {
-        window.location.href = href;
-      }
+    if(confirm('Не удалось отправить автоматически: ' + err.message + '\n\nОткрыть почтовый клиент с JSON в теле письма?')){
+      const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(json)}`;
+      if(href.length > 1800) alert('JSON слишком большой для mailto. Скачайте файл и приложите вручную.');
+      else window.location.href = href;
     }
-    status.textContent = 'Отправка не удалась: ' + err.message;
-  }finally{
-    btn.disabled = false;
-    btn.textContent = oldTxt;
-  }
+    status.textContent = 'Ошибка: ' + err.message;
+  }finally{ btn.disabled = false; btn.textContent = oldTxt; }
 }
 $('#btnEmailJson').addEventListener('click', sendBackupEmail);
 $('#btnEmailDownloadFirst').addEventListener('click', () => $('#btnExport').click());
 
-/* ============================================================
-   ИНИЦИАЛИЗАЦИЯ
-   ============================================================ */
 (async function init(){
   const onGitHubPages = /\.github\.io$/i.test(location.hostname);
   const badge = document.getElementById('modeBadge');
-  if(onGitHubPages){
-    badge.textContent = 'GitHub Pages';
-    badge.style.background = '#dbeafe';
-    badge.style.color = '#1e40af';
-  } else if(SERVER_MODE){
-    badge.textContent = 'сервер · ' + location.host;
-    badge.style.background = '#dcfce7';
-    badge.style.color = '#166534';
-  } else {
-    badge.textContent = 'локально (файл)';
-    badge.style.background = '#e2e8f0';
-    badge.style.color = '#475569';
-  }
+  if(onGitHubPages){ badge.textContent = 'GitHub Pages'; badge.style.background = '#dbeafe'; badge.style.color = '#1e40af'; }
+  else if(SERVER_MODE){ badge.textContent = 'сервер · ' + location.host; badge.style.background = '#dcfce7'; badge.style.color = '#166534'; }
+  else { badge.textContent = 'локально (файл)'; badge.style.background = '#e2e8f0'; badge.style.color = '#475569'; }
 
-  let saved = null;
-  let source = '—';
+  let saved = null; let source = '—';
 
   if(onGitHubPages){
-    const embedded = loadEmbedded();
-    const local    = load();
+    const embedded = loadEmbedded(); const local = load();
     const embT = embedded && embedded._savedAt ? Date.parse(embedded._savedAt) : 0;
     const locT = local    && local._savedAt    ? Date.parse(local._savedAt)    : 0;
 
     if(local && locT > embT){
-      const useLocal = confirm(
-        'В браузере есть локальные изменения новее, чем на GitHub Pages.\n\n' +
-        'OK — загрузить их (на GitHub пока НЕ отправлены).\n' +
-        'Cancel — взять данные с GitHub Pages.'
-      );
-      if(useLocal){ saved = local; source = 'localStorage (не отправлено на GitHub)'; }
+      if(confirm('В браузере есть локальные изменения новее, чем на GitHub Pages.\n\nOK — загрузить их (на GitHub пока НЕ отправлены).\nCancel — взять данные с GitHub Pages.')){
+        saved = local; source = 'localStorage (не отправлено)';
+      }
     }
-    if(!saved && embedded){ saved = embedded; source = 'встроено в HTML (GitHub Pages)'; }
+    if(!saved && embedded){ saved = embedded; source = 'встроено в HTML'; }
     if(!saved && local){ saved = local; source = 'localStorage'; }
   } else {
-    if(SERVER_MODE){
-      saved = await loadFromServer();
-      if(saved) source = 'сервер';
-    }
+    if(SERVER_MODE){ saved = await loadFromServer(); if(saved) source = 'сервер'; }
     if(!saved){ saved = load(); if(saved) source = 'localStorage'; }
     if(!saved){ saved = loadEmbedded(); if(saved) source = 'встроено в HTML'; }
   }
   if(!saved){ saved = seedState(); source = 'демо-данные'; }
 
   state = saved;
-
   document.getElementById('p_date').value = todayISO();
   document.getElementById('r_date').value = todayISO();
-  renderAll();
-  updateRashodTotal();
+  renderAll(); updateRashodTotal();
 
   const statLine = document.getElementById('statLine');
   if(statLine) statLine.textContent += '  ·  источник: ' + source;
-
-  console.log('%cЦех — учёт v2 · by KarpyukDA',
-              'color:#2563eb;font-weight:bold;font-size:14px');
-  console.log('Источник данных:', source);
-  if(onGitHubPages){
-    console.log('%cGitHub Pages режим — используйте кнопку «🌐 Сохранить на GitHub Pages» в Настройках',
-                'color:#1e40af;font-weight:bold');
-  }
 })();
 </script>
 </body>
